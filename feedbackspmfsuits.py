@@ -6,14 +6,13 @@ import json
 import os
 import base64
 from datetime import datetime
-import pandas as pd
 import requests
 
 # ==============================================================================
 # CONFIGURATION DE LA PAGE
 # ==============================================================================
 st.set_page_config(
-    page_title="Évaluations & Jury | PMF 1.0 — Le Barreau",
+    page_title="Espace Évaluations | PMF 1.0 — Le Barreau",
     page_icon="⚖️",
     layout="wide"
 )
@@ -38,7 +37,7 @@ st.markdown("""
         background-color: #1A1613;
         border: 1px solid #2C2420;
         border-radius: 12px;
-        padding: 20px 24px;
+        padding: 22px 24px;
         margin-bottom: 16px;
         box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
@@ -54,18 +53,6 @@ st.markdown("""
         padding: 4px 10px;
         border-radius: 999px;
     }
-    .peer-badge {
-        display: inline-block;
-        background: rgba(230, 213, 195, 0.12);
-        border: 1px solid rgba(230, 213, 195, 0.35);
-        color: #E6D5C3;
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        padding: 4px 10px;
-        border-radius: 999px;
-    }
     .gold-label {
         color: #D4AF37;
         font-size: 0.76rem;
@@ -74,19 +61,12 @@ st.markdown("""
         font-weight: 600;
         margin-bottom: 4px;
     }
-    .feedback-box-official {
+    .feedback-card {
         background-color: #16120F;
         border-left: 3px solid #D4AF37;
-        padding: 13px 16px;
+        padding: 14px 18px;
         border-radius: 0 8px 8px 0;
-        margin-bottom: 10px;
-    }
-    .feedback-box-peer {
-        background-color: #16120F;
-        border-left: 3px solid #8C7A6B;
-        padding: 13px 16px;
-        border-radius: 0 8px 8px 0;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
     .stButton > button, .stFormSubmitButton > button {
         background: linear-gradient(135deg, #D4AF37 0%, #AA8225 100%);
@@ -98,6 +78,10 @@ st.markdown("""
     }
     .stButton > button:hover, .stFormSubmitButton > button:hover {
         opacity: 0.94;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #D4AF37 !important;
+        font-family: 'Playfair Display', serif !important;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -117,7 +101,20 @@ def verify_password(plain_pwd: str, expected_hash: str) -> bool:
     return hmac.compare_digest(hash_password(plain_pwd), expected_hash)
 
 # ==============================================================================
-# BASE DE DONNÉES DES 77 RÔLES PAR COUR (EXTRAITE DU PDF OFFICIEL)
+# COEFFICIENTS PAR COUR & BUREAU EXÉCUTIF
+# ==============================================================================
+COURT_JUDGE_COEF = {
+    "Cour 1 – L'affaire des viols de Mazan (S1C1)": 1.0,
+    "Cour 2 – L'affaire Sacco Vanzetti (S1C2)": 2.0,
+    "Cour 3 – L'affaire Napoléon Bonaparte (S1C3)": 1.0,
+    "Cour 4 – L'affaire Nico Charcory (S1C4)": 1.0,
+    "Cour 5 – L'affaire du Dr Jack Kevorkian (S1C5)": 2.0,
+}
+
+BUREAU_MEMBER_COEF = 0.25
+
+# ==============================================================================
+# BASE DE DONNÉES DES 77 RÔLES PAR COUR
 # ==============================================================================
 PARTICIPANTS_DB = [
     # Cour 1 – L'affaire des viols de Mazan (S1C1)
@@ -209,35 +206,138 @@ PARTICIPANTS_DB = [
 ]
 
 # ==============================================================================
-# COMPTES SÉCURISÉS (JURY & CO-PRÉSIDENCE) ET ENCADREMENT
+# COMPTES SÉCURISÉS : BUREAU EXÉCUTIF (COEF 0.25, TOUTES COURS) & JUGES
 # ==============================================================================
-SECURE_ACCOUNTS = {
-    # Co-présidence (mot de passe requis, track="official", coef=0.5)
-    "kais zarrad": {"display": "Kais Zarrad", "status": "Co-président", "track": "official", "coef": 0.5, "pwd_hash": hash_password("PMF1-KZ-8492"), "mode": "instant"},
-    "adam chtourou": {"display": "Adam Chtourou", "status": "Co-président", "track": "official", "coef": 0.5, "pwd_hash": hash_password("PMF1-AC-3719"), "mode": "instant"},
-    # Les 11 Juges (mot de passe requis, track="official", coef=1.0 - décision finale)
-    "alyssa aicha farah": {"display": "Alyssa Aicha Farah", "status": "Juge — Cour 1", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-AAF-5104"), "mode": "full"},
-    "ilef cherif": {"display": "Ilef Cherif", "status": "Juge — Cour 1", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-IC-6298"), "mode": "full"},
-    "arij rdissi": {"display": "Arij Rdissi", "status": "Juge — Cour 1", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-AR-7341"), "mode": "full"},
-    "lara": {"display": "Lara", "status": "Juge — Cour 2", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-LA-2856"), "mode": "full"},
-    "chahd soussi": {"display": "Chahd Soussi", "status": "Juge — Cour 3", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-CS-9017"), "mode": "full"},
-    "sarra hamida": {"display": "Sarra Hamida", "status": "Juge — Cour 3", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-SH-4482"), "mode": "full"},
-    "selima mokrani": {"display": "Selima Mokrani", "status": "Juge — Cour 3", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-SM-1639"), "mode": "full"},
-    "yasmine fekih": {"display": "Yasmine Fekih", "status": "Juge — Cour 4", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-YF-8520"), "mode": "full"},
-    "lyne naouali": {"display": "Lyne Naouali", "status": "Juge — Cour 4", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-LN-3974"), "mode": "full"},
-    "sarah zouiten": {"display": "Sarah Zouiten", "status": "Juge — Cour 4", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-SZ-6715"), "mode": "full"},
-    "yassine albouchi": {"display": "Yassine Albouchi", "status": "Juge — Cour 5", "track": "official", "coef": 1.0, "pwd_hash": hash_password("JUGE-YA-9248"), "mode": "full"},
-}
+EVALUATOR_ACCOUNTS = {
+    # Bureau exécutif (évalue toutes les cours avec coef faible = 0.25 par membre)
+    "kais zarrad": {
+        "display": "Kais Zarrad",
+        "role_label": "Co-président — Bureau exécutif",
+        "evaluator_type": "bureau",
+        "coef": BUREAU_MEMBER_COEF,
+        "assigned_trial": None,
+        "pwd_hash": hash_password("PMF1-KZ-8492")
+    },
+    "adam chtourou": {
+        "display": "Adam Chtourou",
+        "role_label": "Co-président — Bureau exécutif",
+        "evaluator_type": "bureau",
+        "coef": BUREAU_MEMBER_COEF,
+        "assigned_trial": None,
+        "pwd_hash": hash_password("PMF1-AC-3719")
+    },
+    "nadia sfia": {
+        "display": "Nadia Sfia",
+        "role_label": "Professeure référente — Bureau exécutif",
+        "evaluator_type": "bureau",
+        "coef": BUREAU_MEMBER_COEF,
+        "assigned_trial": None,
+        "pwd_hash": hash_password("PMF1-NS-6184")
+    },
+    "amine ouerghi": {
+        "display": "Amine Ouerghi",
+        "role_label": "Secrétaire général — Bureau exécutif",
+        "evaluator_type": "bureau",
+        "coef": BUREAU_MEMBER_COEF,
+        "assigned_trial": None,
+        "pwd_hash": hash_password("PMF1-AO-5293")
+    },
 
-STAFF_INSTANT_ACCOUNTS = {
-    "nadia sfia": {"display": "Nadia Sfia", "status": "Professeure référente", "track": "official", "coef": 0.5, "mode": "instant"},
-    "amine ouerghi": {"display": "Amine Ouerghi", "status": "Secrétaire général", "track": "official", "coef": 0.5, "mode": "instant"},
+    # 11 Juges (évaluent leur cour avec le coefficient de la cour)
+    "alyssa aicha farah": {
+        "display": "Alyssa Aicha Farah",
+        "role_label": "Juge — Cour 1",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 1 – L'affaire des viols de Mazan (S1C1)"],
+        "assigned_trial": "Cour 1 – L'affaire des viols de Mazan (S1C1)",
+        "pwd_hash": hash_password("JUGE-AAF-5104")
+    },
+    "ilef cherif": {
+        "display": "Ilef Cherif",
+        "role_label": "Juge — Cour 1",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 1 – L'affaire des viols de Mazan (S1C1)"],
+        "assigned_trial": "Cour 1 – L'affaire des viols de Mazan (S1C1)",
+        "pwd_hash": hash_password("JUGE-IC-6298")
+    },
+    "arij rdissi": {
+        "display": "Arij Rdissi",
+        "role_label": "Juge — Cour 1",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 1 – L'affaire des viols de Mazan (S1C1)"],
+        "assigned_trial": "Cour 1 – L'affaire des viols de Mazan (S1C1)",
+        "pwd_hash": hash_password("JUGE-AR-7341")
+    },
+    "lara": {
+        "display": "Lara",
+        "role_label": "Juge — Cour 2",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 2 – L'affaire Sacco Vanzetti (S1C2)"],
+        "assigned_trial": "Cour 2 – L'affaire Sacco Vanzetti (S1C2)",
+        "pwd_hash": hash_password("JUGE-LA-2856")
+    },
+    "chahd soussi": {
+        "display": "Chahd Soussi",
+        "role_label": "Juge — Cour 3",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 3 – L'affaire Napoléon Bonaparte (S1C3)"],
+        "assigned_trial": "Cour 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "pwd_hash": hash_password("JUGE-CS-9017")
+    },
+    "sarra hamida": {
+        "display": "Sarra Hamida",
+        "role_label": "Juge — Cour 3",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 3 – L'affaire Napoléon Bonaparte (S1C3)"],
+        "assigned_trial": "Cour 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "pwd_hash": hash_password("JUGE-SH-4482")
+    },
+    "selima mokrani": {
+        "display": "Selima Mokrani",
+        "role_label": "Juge — Cour 3",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 3 – L'affaire Napoléon Bonaparte (S1C3)"],
+        "assigned_trial": "Cour 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "pwd_hash": hash_password("JUGE-SM-1639")
+    },
+    "yasmine fekih": {
+        "display": "Yasmine Fekih",
+        "role_label": "Juge — Cour 4",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 4 – L'affaire Nico Charcory (S1C4)"],
+        "assigned_trial": "Cour 4 – L'affaire Nico Charcory (S1C4)",
+        "pwd_hash": hash_password("JUGE-YF-8520")
+    },
+    "lyne naouali": {
+        "display": "Lyne Naouali",
+        "role_label": "Juge — Cour 4",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 4 – L'affaire Nico Charcory (S1C4)"],
+        "assigned_trial": "Cour 4 – L'affaire Nico Charcory (S1C4)",
+        "pwd_hash": hash_password("JUGE-LN-3974")
+    },
+    "sarah zouiten": {
+        "display": "Sarah Zouiten",
+        "role_label": "Juge — Cour 4",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 4 – L'affaire Nico Charcory (S1C4)"],
+        "assigned_trial": "Cour 4 – L'affaire Nico Charcory (S1C4)",
+        "pwd_hash": hash_password("JUGE-SZ-6715")
+    },
+    "yassine albouchi": {
+        "display": "Yassine Albouchi",
+        "role_label": "Juge — Cour 5",
+        "evaluator_type": "judge",
+        "coef": COURT_JUDGE_COEF["Cour 5 – L'affaire du Dr Jack Kevorkian (S1C5)"],
+        "assigned_trial": "Cour 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "pwd_hash": hash_password("JUGE-YA-9248")
+    },
 }
 
 # ==============================================================================
 # PERSISTANCE DURABLE (FICHIER LOCAL + SYNCHRONISATION GITHUB API)
 # ==============================================================================
-DATA_FILE = "pmf1_evaluations_data.json"
+DATA_FILE = "pmf1_private_evaluations.json"
 
 def load_evaluations() -> list:
     gh_token = st.secrets.get("GITHUB_TOKEN", "") if hasattr(st, "secrets") else ""
@@ -290,21 +390,30 @@ def save_evaluations(records: list) -> bool:
             return False
     return True
 
+def compute_weighted_average(eval_list: list):
+    if not eval_list:
+        return None
+    total_weight = sum(e["coef"] for e in eval_list)
+    if total_weight == 0:
+        return None
+    weighted_sum = sum(e["avg_stars"] * e["coef"] for e in eval_list)
+    return round(weighted_sum / total_weight, 2)
+
 # ==============================================================================
 # GESTION DE SESSION
 # ==============================================================================
-if "user" not in st.session_state:
-    st.session_state.user = None
+if "session_user" not in st.session_state:
+    st.session_state.session_user = None
 
 # ==============================================================================
-# EN-TÊTE PRINCIPAL
+# EN-TÊTE PRINCIPAL (SANS CLASSEMENT PUBLIC)
 # ==============================================================================
 st.markdown("""
     <div style="text-align: center; padding: 10px 0 22px 0;">
         <div class="gold-label">Le Barreau — Lycée Pierre Mendès France</div>
-        <h1 style="font-size: 2.35rem; margin: 4px 0;">PMF 1.0 — Jury & Évaluations</h1>
+        <h1 style="font-size: 2.3rem; margin: 4px 0;">PMF 1.0 — Espace Évaluations & Feedbacks</h1>
         <p style="color: #A89F96; font-size: 0.95rem;">
-            Évaluation officielle (Jury & Encadrement) • Espace indépendant d'évaluation entre camarades par cour
+            Accès confidentiel à vos feedbacks et votre moyenne calculée • Évaluation par le Jury et le Bureau exécutif
         </p>
     </div>
 """, unsafe_allow_html=True)
@@ -312,388 +421,250 @@ st.markdown("""
 # ==============================================================================
 # ÉCRAN DE CONNEXION
 # ==============================================================================
-if st.session_state.user is None:
+if st.session_state.session_user is None:
     col_l, col_c, col_r = st.columns([1, 2.2, 1])
     with col_c:
-        tab_part, tab_jury = st.tabs(["🎓 Participant / Encadrement", "🔐 Juge / Co-présidence"])
+        tab_part, tab_staff = st.tabs(["🎓 Espace Participant", "🔐 Jury & Bureau Exécutif"])
 
         with tab_part:
-            with st.form("login_participant"):
-                st.markdown("#### Accès rapide par Prénom et Nom")
-                st.caption("Participants (évaluation des camarades de votre cour) • Professeure référente & Secrétaire général (évaluation instantanée).")
-                name_input = st.text_input("Prénom et Nom", placeholder="Ex: Yasmine Ben Ali")
-                sub_part = st.form_submit_button("Entrer dans l'espace d'évaluation", use_container_width=True)
+            with st.form("participant_login"):
+                st.markdown("#### Connexion Participant")
+                st.caption("Saisissez simplement votre prénom puis votre nom pour consulter vos feedbacks et votre moyenne.")
+                part_input = st.text_input("Prénom et Nom", placeholder="Ex: Yasmine Ben Ali")
+                sub_part = st.form_submit_button("Accéder à mon espace", use_container_width=True)
 
                 if sub_part:
-                    norm = normalize_text(name_input)
-                    if norm in STAFF_INSTANT_ACCOUNTS:
-                        st.session_state.user = {
-                            "name": STAFF_INSTANT_ACCOUNTS[norm]["display"],
+                    norm = normalize_text(part_input)
+                    matches = [p for p in PARTICIPANTS_DB if normalize_text(p["name"]) == norm]
+                    if matches:
+                        st.session_state.session_user = {
+                            "type": "participant",
+                            "name": matches[0]["name"],
                             "norm_name": norm,
-                            "status": STAFF_INSTANT_ACCOUNTS[norm]["status"],
-                            "track": "official",
-                            "coef": 0.5,
-                            "mode": "instant",
-                            "allowed_trials": sorted({p["trial"] for p in PARTICIPANTS_DB})
+                            "profiles": matches
                         }
                         st.rerun()
-                    elif norm in SECURE_ACCOUNTS:
-                        st.warning("Ce profil est protégé par mot de passe. Utilisez l'onglet « Juge / Co-présidence ».")
                     else:
-                        matches = [p for p in PARTICIPANTS_DB if normalize_text(p["name"]) == norm]
-                        if matches:
-                            user_trials = sorted({m["trial"] for m in matches})
-                            st.session_state.user = {
-                                "name": matches[0]["name"],
-                                "norm_name": norm,
-                                "status": f"Participant — {matches[0]['role']}",
-                                "track": "peer",
-                                "coef": 1.0,
-                                "mode": "full",
-                                "allowed_trials": user_trials
-                            }
-                            st.rerun()
-                        else:
-                            st.error("Nom introuvable. Vérifiez l'orthographe ou contactez lebarreau@ert.tn.")
+                        st.error("Participant introuvable. Vérifiez votre prénom et nom ou contactez lebarreau@ert.tn.")
 
-        with tab_jury:
-            with st.form("login_secure"):
-                st.markdown("#### Accès sécurisé Jury & Co-présidence")
-                st.caption("Réservé aux 11 juges et aux co-présidents (Kais Zarrad, Adam Chtourou).")
-                sec_name = st.text_input("Prénom et Nom", placeholder="Ex: Kais Zarrad")
-                sec_pwd = st.text_input("Mot de passe attribué", type="password", placeholder="••••••••••••")
-                sub_sec = st.form_submit_button("Connexion sécurisée", use_container_width=True)
+        with tab_staff:
+            with st.form("staff_login"):
+                st.markdown("#### Connexion Jury & Bureau Exécutif")
+                st.caption("Réservé aux juges et aux membres du Bureau exécutif (co-présidence, professeure référente, secrétaire général).")
+                staff_name = st.text_input("Prénom et Nom", placeholder="Ex: Kais Zarrad")
+                staff_pwd = st.text_input("Mot de passe", type="password", placeholder="••••••••••••")
+                sub_staff = st.form_submit_button("Connexion sécurisée", use_container_width=True)
 
-                if sub_sec:
-                    norm = normalize_text(sec_name)
-                    account = SECURE_ACCOUNTS.get(norm)
-                    if account and verify_password(sec_pwd, account["pwd_hash"]):
-                        st.session_state.user = {
-                            "name": account["display"],
+                if sub_staff:
+                    norm = normalize_text(staff_name)
+                    acc = EVALUATOR_ACCOUNTS.get(norm)
+                    if acc and verify_password(staff_pwd, acc["pwd_hash"]):
+                        st.session_state.session_user = {
+                            "type": "evaluator",
+                            "name": acc["display"],
                             "norm_name": norm,
-                            "status": account["status"],
-                            "track": account["track"],
-                            "coef": account["coef"],
-                            "mode": account["mode"],
-                            "allowed_trials": sorted({p["trial"] for p in PARTICIPANTS_DB})
+                            "role_label": acc["role_label"],
+                            "evaluator_type": acc["evaluator_type"],
+                            "coef": acc["coef"],
+                            "assigned_trial": acc["assigned_trial"]
                         }
                         st.rerun()
                     else:
                         st.error("Identifiant ou mot de passe incorrect.")
 
 # ==============================================================================
-# TABLEAU DE BORD CONNECTÉ
+# ESPACE CONNECTÉ — PARTICIPANT (CONFIDENTIEL, SANS CLASSEMENT)
 # ==============================================================================
-else:
-    user = st.session_state.user
-    evaluations = load_evaluations()
-    allowed_label = " / ".join(user["allowed_trials"]) if len(user["allowed_trials"]) <= 2 else "Toutes les cours (5 procès)"
+elif st.session_state.session_user["type"] == "participant":
+    user = st.session_state.session_user
+    all_evals = load_evaluations()
 
-    top_col1, top_col2 = st.columns([4, 1])
-    with top_col1:
-        if user["track"] == "official":
-            badge_html = f'<span class="gold-badge">⚖️ Jury / Encadrement Officiel • Coef. {user["coef"]}</span>'
-        else:
-            badge_html = '<span class="peer-badge">🤝 Espace Camarades (Indépendant du Jury)</span>'
-
+    top1, top2 = st.columns([4, 1])
+    with top1:
         st.markdown(f"""
             <div class="luxury-card" style="padding: 16px 20px; margin-bottom: 12px;">
-                {badge_html}
+                <span class="gold-badge">Espace Confidentiel Participant</span>
                 <h3 style="margin: 8px 0 2px 0;">Bienvenue, {user['name']}</h3>
-                <span style="color: #A89F96; font-size: 0.88rem;">Périmètre d'évaluation : {allowed_label}</span>
             </div>
         """, unsafe_allow_html=True)
-    with top_col2:
+    with top2:
         st.write("")
         if st.button("Déconnexion", use_container_width=True):
-            st.session_state.user = None
+            st.session_state.session_user = None
             st.rerun()
 
-    # ==========================================================================
-    # NAVIGATION EN 4 ONGLETS TOTALEMENT INDÉPENDANTS
-    # ==========================================================================
-    tab_eval, tab_official_fb, tab_peer_fb, tab_classements = st.tabs([
-        "⭐ Évaluer",
-        "⚖️ Feedbacks Officiels (Jury & Bureau)",
-        "🤝 Feedbacks des Camarades (Par Cour)",
-        "🏆 Palmarès Officiel & Prix des Camarades"
-    ])
+    tab_mine, tab_profiles = st.tabs(["⭐ Mes Feedbacks & Ma Moyenne", "📜 Consulter les Profils"])
 
-    # --------------------------------------------------------------------------
-    # ONGLET 1 : SAISIE D'ÉVALUATION (VERROUILLÉE PAR COUR POUR LES PARTICIPANTS)
-    # --------------------------------------------------------------------------
-    with tab_eval:
-        if user["track"] == "official":
-            st.markdown("### Évaluation Officielle (Jury & Encadrement)")
-            if user["mode"] == "instant":
-                st.info("⚡ **Évaluation sur le moment même (Coef. 0,5)** — Votre note s'ajoute directement au barème officiel aux côtés des 11 juges (Coef. 1,0).")
-            else:
-                st.info("⚖️ **Décision du Jury (Coef. 1,0)** — Votre évaluation constitue la référence principale pour l'attribution des prix officiels.")
+    with tab_mine:
+        my_evals = [e for e in all_evals if normalize_text(e["target_name"]) == user["norm_name"]]
+        avg_val = compute_weighted_average(my_evals)
+
+        m1, m2, m3 = st.columns(3)
+        with m1:
+            st.metric("Ma Moyenne Pondérée", f"{avg_val} / 5" if avg_val is not None else "En attente")
+        with m2:
+            st.metric("Feedbacks reçus", len(my_evals))
+        with m3:
+            st.metric("Cour(s) assignée(s)", len(user["profiles"]))
+
+        st.markdown("#### Mon affectation")
+        for prof in user["profiles"]:
+            st.markdown(f"""
+                <div class="luxury-card" style="padding: 14px 18px;">
+                    <div class="gold-label">{prof['trial']}</div>
+                    <div style="font-size: 1.05rem; font-weight: 600; color: #E6D5C3;">{prof['role']}</div>
+                    <div style="color: #A89F96; font-size: 0.88rem;">{prof['category']}</div>
+                </div>
+            """, unsafe_allow_html=True)
+
+        st.markdown("#### Mes évaluations et feedbacks")
+        if not my_evals:
+            st.info("Vous n'avez pas encore reçu d'évaluation. Vos retours et votre moyenne apparaîtront ici dès leur publication.")
         else:
-            st.markdown("### Évaluer un camarade de votre cour")
-            st.info(f"🔒 **Évaluation entre camarades ({allowed_label})** — Vous ne pouvez évaluer que les participants de votre propre cour. Ces étoiles alimentent uniquement le **classement indépendant des camarades** et n'influencent pas la note officielle des juges.")
-
-        # Sélection de la cour
-        if len(user["allowed_trials"]) > 1:
-            trial_options = ["Toutes les cours autorisées"] + user["allowed_trials"]
-            chosen_trial = st.selectbox("Filtrer par cour :", trial_options)
-            eligible = [
-                p for p in PARTICIPANTS_DB
-                if p["trial"] in user["allowed_trials"]
-                and (chosen_trial == "Toutes les cours autorisées" or p["trial"] == chosen_trial)
-                and normalize_text(p["name"]) != user["norm_name"]
-            ]
-        else:
-            only_trial = user["allowed_trials"][0]
-            st.markdown(f"**Votre cour :** `{only_trial}`")
-            eligible = [
-                p for p in PARTICIPANTS_DB
-                if p["trial"] == only_trial
-                and normalize_text(p["name"]) != user["norm_name"]
-            ]
-
-        candidate_labels = {
-            f"{p['name']} — {p['role']} ({p['trial']})": p
-            for p in eligible
-        }
-
-        if not candidate_labels:
-            st.warning("Aucun camarade disponible à évaluer dans cette cour.")
-        else:
-            chosen_label = st.selectbox("Choisir la personne à évaluer :", list(candidate_labels.keys()))
-            target = candidate_labels[chosen_label]
-
-            with st.form("star_evaluation_form", clear_on_submit=True):
-                st.markdown(f"**Personne évaluée :** {target['name']} — *{target['role']}*")
-
-                if user["mode"] == "instant":
-                    c1, c2 = st.columns(2)
-                    with c1:
-                        s_global = st.slider("⭐ Impact & Prestation sur le moment (1 à 5)", 1, 5, 4)
-                    with c2:
-                        s_pertinence = st.slider("⭐ Pertinence & Répartie (1 à 5)", 1, 5, 4)
-                    scores = {
-                        "Éloquence & Prestance": s_global,
-                        "Argumentation juridique": s_pertinence,
-                        "Maîtrise du rôle": s_global,
-                        "Réactivité & Répartie": s_pertinence
-                    }
-                    avg_stars = round((s_global + s_pertinence) / 2, 2)
-                else:
-                    c1, c2 = st.columns(2)
-                    with c1:
-                        s_eloquence = st.slider("⭐ Éloquence & Prestance (1 à 5)", 1, 5, 4)
-                        s_argumentation = st.slider("⭐ Argumentation & Logique (1 à 5)", 1, 5, 4)
-                    with c2:
-                        s_role = st.slider("⭐ Maîtrise du rôle & du dossier (1 à 5)", 1, 5, 4)
-                        s_reactivite = st.slider("⭐ Réactivité & Répartie (1 à 5)", 1, 5, 4)
-                    scores = {
-                        "Éloquence & Prestance": s_eloquence,
-                        "Argumentation juridique": s_argumentation,
-                        "Maîtrise du rôle": s_role,
-                        "Réactivité & Répartie": s_reactivite
-                    }
-                    avg_stars = round(sum(scores.values()) / 4, 2)
-
-                comment = st.text_area(
-                    "Feedback constructif (points forts, axes d'amélioration, failles repérées) :",
-                    placeholder="Ex: Très belle posture à la barre et répartie rapide, attention toutefois à mieux citer les faits du dossier..."
-                )
-
-                submit_eval = st.form_submit_button("Publier mon évaluation ⭐", use_container_width=True)
-
-                if submit_eval:
-                    new_entry = {
-                        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                        "track": user["track"],  # "official" ou "peer"
-                        "evaluator": user["name"],
-                        "evaluator_status": user["status"],
-                        "coef": user["coef"],
-                        "target_id": target["id"],
-                        "target_name": target["name"],
-                        "target_role": target["role"],
-                        "target_trial": target["trial"],
-                        "scores": scores,
-                        "avg_stars": avg_stars,
-                        "comment": comment.strip()
-                    }
-                    evaluations = [
-                        e for e in evaluations
-                        if not (
-                            normalize_text(e["evaluator"]) == user["norm_name"]
-                            and e["target_id"] == target["id"]
-                            and e.get("track", "official") == user["track"]
-                        )
-                    ]
-                    evaluations.append(new_entry)
-                    saved_ok = save_evaluations(evaluations)
-                    if saved_ok:
-                        st.success(f"Évaluation enregistrée pour **{target['name']}** ({avg_stars} ★).")
-                        st.rerun()
-                    else:
-                        st.warning("Sauvegardé localement (vérifiez GITHUB_TOKEN dans les secrets Streamlit).")
-
-    # --------------------------------------------------------------------------
-    # ONGLET 2 : FEEDBACKS OFFICIELS (11 JUGES + CO-PRÉSIDENCE + PROF + SG)
-    # --------------------------------------------------------------------------
-    with tab_official_fb:
-        st.markdown("### ⚖️ Feedbacks Officiels — Jury & Bureau Exécutif")
-        st.caption("Évaluations délivrées par les 11 Juges (Coef. 1,0) ainsi que la Co-présidence, la Professeure référente et le Secrétaire général (Coef. 0,5).")
-
-        col_f1, col_f2 = st.columns([1.5, 2])
-        with col_f1:
-            off_trial = st.selectbox("Filtrer par cour :", ["Toutes les cours"] + sorted({p["trial"] for p in PARTICIPANTS_DB}), key="off_trial")
-        with col_f2:
-            off_search = st.text_input("Rechercher un participant :", placeholder="Nom ou rôle...", key="off_search")
-
-        official_evals = [e for e in evaluations if e.get("track", "official") == "official"]
-        if off_trial != "Toutes les cours":
-            official_evals = [e for e in official_evals if e["target_trial"] == off_trial]
-        if off_search.strip():
-            q = normalize_text(off_search)
-            official_evals = [e for e in official_evals if q in normalize_text(e["target_name"]) or q in normalize_text(e["target_role"])]
-
-        if not official_evals:
-            st.info("Aucun feedback officiel enregistré pour cette sélection pour le moment.")
-        else:
-            for ev in reversed(official_evals):
-                stars_visual = "★" * int(round(ev["avg_stars"])) + "☆" * (5 - int(round(ev["avg_stars"])))
-                badge_txt = "⚖️ JUGE (Coef. 1,0)" if ev["coef"] == 1.0 else f"🏛️ {ev['evaluator_status']} (Coef. 0,5)"
+            for ev in reversed(my_evals):
+                stars_str = "★" * int(round(ev["avg_stars"])) + "☆" * (5 - int(round(ev["avg_stars"])))
+                source_tag = "Bureau exécutif (coef. 0,25)" if ev["evaluator_type"] == "bureau" else f"Jury de cour (coef. {ev['coef']})"
+                criteria_line = " • ".join([f"{k}: {v}/5" for k, v in ev.get("scores", {}).items()])
                 st.markdown(f"""
-                    <div class="feedback-box-official">
+                    <div class="feedback-card">
                         <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                            <div>
-                                <strong style="color: #E6D5C3; font-size: 1.05rem;">{ev['target_name']}</strong>
-                                <span style="color: #A89F96;"> — {ev['target_role']} ({ev['target_trial']})</span>
-                            </div>
-                            <div style="color: #D4AF37; font-weight: 700;">
-                                {stars_visual} ({ev['avg_stars']}/5)
-                            </div>
+                            <span class="gold-label">{source_tag} • {ev['target_trial']}</span>
+                            <span style="color: #D4AF37; font-weight: 700;">{stars_str} ({ev['avg_stars']}/5)</span>
                         </div>
-                        <div style="font-size: 0.82rem; color: #A89F96; margin-top: 4px;">
-                            Évalué par <strong>{ev['evaluator']}</strong> • {badge_txt} • {ev['timestamp']}
+                        <div style="font-size: 0.84rem; color: #A89F96; margin-top: 2px;">
+                            {criteria_line} • {ev['timestamp']}
                         </div>
-                        <div style="margin-top: 8px; color: #F5F2EF; font-size: 0.94rem;">
-                            {ev['comment'] if ev['comment'] else "<em>Aucun commentaire écrit ajouté.</em>"}
+                        <div style="margin-top: 8px; color: #F5F2EF; font-size: 0.95rem;">
+                            {ev['comment'] if ev['comment'] else "<em>Aucun commentaire écrit.</em>"}
                         </div>
                     </div>
                 """, unsafe_allow_html=True)
 
-    # --------------------------------------------------------------------------
-    # ONGLET 3 : FEEDBACKS DES CAMARADES (INDÉPENDANT, PAR COUR)
-    # --------------------------------------------------------------------------
-    with tab_peer_fb:
-        st.markdown("### 🤝 Feedbacks des Camarades — Regard des Pairs par Cour")
-        st.caption("Section totalement indépendante du jury officiel : chaque participant évalue uniquement les camarades de sa propre cour.")
+    with tab_profiles:
+        st.markdown("#### Répertoire des profils (sans notes ni classements)")
+        st.caption("Consultez les rôles et cours des autres participants.")
+        trial_filter = st.selectbox("Filtrer par cour :", ["Toutes les cours"] + sorted({p["trial"] for p in PARTICIPANTS_DB}))
+        name_filter = st.text_input("Rechercher un nom ou un rôle :", placeholder="Ex: Napoléon, Procureur, Mehdi...")
 
-        col_p1, col_p2 = st.columns([1.5, 2])
-        with col_p1:
-            peer_trial = st.selectbox("Filtrer par cour :", ["Toutes les cours"] + sorted({p["trial"] for p in PARTICIPANTS_DB}), key="peer_trial")
-        with col_p2:
-            peer_search = st.text_input("Rechercher un camarade :", placeholder="Nom ou rôle...", key="peer_search")
+        shown = PARTICIPANTS_DB
+        if trial_filter != "Toutes les cours":
+            shown = [p for p in shown if p["trial"] == trial_filter]
+        if name_filter.strip():
+            q = normalize_text(name_filter)
+            shown = [p for p in shown if q in normalize_text(p["name"]) or q in normalize_text(p["role"])]
 
-        peer_evals = [e for e in evaluations if e.get("track") == "peer"]
-        if peer_trial != "Toutes les cours":
-            peer_evals = [e for e in peer_evals if e["target_trial"] == peer_trial]
-        if peer_search.strip():
-            q = normalize_text(peer_search)
-            peer_evals = [e for e in peer_evals if q in normalize_text(e["target_name"]) or q in normalize_text(e["target_role"])]
+        for p in shown:
+            st.markdown(f"""
+                <div class="luxury-card" style="padding: 12px 18px; margin-bottom: 10px;">
+                    <strong style="color: #E6D5C3;">{p['name']}</strong>
+                    <span style="color: #D4AF37;"> — {p['role']}</span>
+                    <div style="color: #A89F96; font-size: 0.85rem;">{p['trial']} • {p['category']}</div>
+                </div>
+            """, unsafe_allow_html=True)
 
-        if not peer_evals:
-            st.info("Aucun feedback entre camarades enregistré pour cette sélection pour le moment.")
-        else:
-            for ev in reversed(peer_evals):
-                stars_visual = "★" * int(round(ev["avg_stars"])) + "☆" * (5 - int(round(ev["avg_stars"])))
-                st.markdown(f"""
-                    <div class="feedback-box-peer">
-                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                            <div>
-                                <strong style="color: #E6D5C3; font-size: 1.05rem;">{ev['target_name']}</strong>
-                                <span style="color: #A89F96;"> — {ev['target_role']} ({ev['target_trial']})</span>
-                            </div>
-                            <div style="color: #E6D5C3; font-weight: 700;">
-                                {stars_visual} ({ev['avg_stars']}/5)
-                            </div>
-                        </div>
-                        <div style="font-size: 0.82rem; color: #A89F96; margin-top: 4px;">
-                            Avis de camarade par <strong>{ev['evaluator']}</strong> • {ev['timestamp']}
-                        </div>
-                        <div style="margin-top: 8px; color: #F5F2EF; font-size: 0.94rem;">
-                            {ev['comment'] if ev['comment'] else "<em>Aucun commentaire écrit ajouté.</em>"}
-                        </div>
-                    </div>
-                """, unsafe_allow_html=True)
+# ==============================================================================
+# ESPACE CONNECTÉ — JURY & BUREAU EXÉCUTIF (SAISIE DES ÉTOILES & FEEDBACKS)
+# ==============================================================================
+else:
+    user = st.session_state.session_user
+    all_evals = load_evaluations()
 
-    # --------------------------------------------------------------------------
-    # ONGLET 4 : DEUX CLASSEMENTS SÉPARÉS (OFFICIEL VS CAMARADES)
-    # --------------------------------------------------------------------------
-    with tab_classements:
-        st.markdown("### 🏆 Deux Classements Indépendants")
-        st.caption("Le classement officiel (Jury + Encadrement) et le classement des camarades sont calculés séparément pour une équité absolue.")
+    top1, top2 = st.columns([4, 1])
+    with top1:
+        scope_txt = "Toutes les cours (Coef. 0,25 / membre)" if user["evaluator_type"] == "bureau" else f"{user['assigned_trial']} (Coef. {user['coef']})"
+        st.markdown(f"""
+            <div class="luxury-card" style="padding: 16px 20px; margin-bottom: 12px;">
+                <span class="gold-badge">{user['role_label']}</span>
+                <h3 style="margin: 8px 0 2px 0;">Bienvenue, {user['name']}</h3>
+                <span style="color: #A89F96; font-size: 0.88rem;">Périmètre d'évaluation : {scope_txt}</span>
+            </div>
+        """, unsafe_allow_html=True)
+    with top2:
+        st.write("")
+        if st.button("Déconnexion", use_container_width=True):
+            st.session_state.session_user = None
+            st.rerun()
 
-        col_rank1, col_rank2 = st.columns(2)
+    st.markdown("### Noter un participant en étoiles & déposer un feedback")
 
-        with col_rank1:
-            st.markdown("#### ⚖️ Palmarès Officiel (Jury & Encadrement)")
-            st.caption("Juges : Coef. 1,0 | Co-présidence, Professeure référente & Secrétaire général : Coef. 0,5.")
-            off_rows = []
-            for p in PARTICIPANTS_DB:
-                p_off = [e for e in evaluations if e["target_id"] == p["id"] and e.get("track", "official") == "official"]
-                if not p_off:
-                    continue
-                total_w = sum(e["coef"] for e in p_off)
-                weighted = sum(e["avg_stars"] * e["coef"] for e in p_off) / total_w
-                j_only = [e for e in p_off if e["coef"] == 1.0]
-                j_avg = round(sum(e["avg_stars"] for e in j_only) / len(j_only), 2) if j_only else "-"
-                off_rows.append({
-                    "Participant": p["name"],
-                    "Cour": p["trial"].split("–")[0].strip(),
-                    "Rôle": p["role"],
-                    "Score Officiel (/5)": round(weighted, 2),
-                    "Moy. Juges": j_avg,
-                    "Votes": len(p_off)
-                })
-            if off_rows:
-                df_off = pd.DataFrame(off_rows).sort_values(by="Score Officiel (/5)", ascending=False).reset_index(drop=True)
-                df_off.index += 1
-                st.dataframe(df_off, use_container_width=True)
-                st.download_button(
-                    "📥 Exporter le Palmarès Officiel (CSV)",
-                    df_off.to_csv(index=True).encode("utf-8-sig"),
-                    file_name=f"palmares_officiel_PMF1_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
-                    mime="text/csv"
+    if user["evaluator_type"] == "bureau":
+        trials_choices = sorted({p["trial"] for p in PARTICIPANTS_DB})
+        selected_court = st.selectbox("Choisir la cour à évaluer :", trials_choices)
+    else:
+        selected_court = user["assigned_trial"]
+        st.info(f"⚖️ **Cour assignée :** {selected_court} — Coefficient de cour : **{user['coef']}**")
+
+    court_candidates = [p for p in PARTICIPANTS_DB if p["trial"] == selected_court]
+    options_map = {f"{p['name']} — {p['role']} ({p['category']})": p for p in court_candidates}
+    chosen_key = st.selectbox("Sélectionner le participant :", list(options_map.keys()))
+    target = options_map[chosen_key]
+
+    with st.form("eval_submission_form", clear_on_submit=True):
+        st.markdown(f"**Participant évalué :** {target['name']} — *{target['role']}*")
+        c1, c2 = st.columns(2)
+        with c1:
+            s_eloquence = st.slider("⭐ Éloquence & Prestance (1 à 5)", 1, 5, 4)
+            s_argumentation = st.slider("⭐ Argumentation & Rigueur (1 à 5)", 1, 5, 4)
+        with c2:
+            s_role = st.slider("⭐ Maîtrise du rôle & du dossier (1 à 5)", 1, 5, 4)
+            s_reactivite = st.slider("⭐ Réactivité & Répartie (1 à 5)", 1, 5, 4)
+
+        avg_stars = round((s_eloquence + s_argumentation + s_role + s_reactivite) / 4, 2)
+        comment = st.text_area(
+            "Feedback pour le participant :",
+            placeholder="Rédigez votre retour constructif (points forts et axes d'amélioration)..."
+        )
+
+        submitted = st.form_submit_button("Enregistrer l'évaluation ⭐", use_container_width=True)
+
+        if submitted:
+            record = {
+                "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "evaluator": user["name"],
+                "evaluator_role": user["role_label"],
+                "evaluator_type": user["evaluator_type"],
+                "coef": user["coef"],
+                "target_id": target["id"],
+                "target_name": target["name"],
+                "target_role": target["role"],
+                "target_trial": target["trial"],
+                "scores": {
+                    "Éloquence": s_eloquence,
+                    "Argumentation": s_argumentation,
+                    "Maîtrise du rôle": s_role,
+                    "Réactivité": s_reactivite,
+                },
+                "avg_stars": avg_stars,
+                "comment": comment.strip(),
+            }
+            all_evals = [
+                e for e in all_evals
+                if not (
+                    normalize_text(e["evaluator"]) == user["norm_name"]
+                    and e["target_id"] == target["id"]
                 )
+            ]
+            all_evals.append(record)
+            ok = save_evaluations(all_evals)
+            if ok:
+                st.success(f"Évaluation enregistrée pour **{target['name']}** ({avg_stars}/5).")
+                st.rerun()
             else:
-                st.info("En attente des évaluations officielles.")
+                st.warning("Enregistré localement (vérifiez GITHUB_TOKEN dans Streamlit Secrets pour la sauvegarde distante).")
 
-        with col_rank2:
-            st.markdown("#### 🤝 Prix des Camarades (Par Cour)")
-            st.caption("Moyenne pure des étoiles attribuées par les camarades de la même cour (sans impact sur la note du jury).")
-            peer_rows = []
-            for p in PARTICIPANTS_DB:
-                p_peer = [e for e in evaluations if e["target_id"] == p["id"] and e.get("track") == "peer"]
-                if not p_peer:
-                    continue
-                peer_avg = sum(e["avg_stars"] for e in p_peer) / len(p_peer)
-                peer_rows.append({
-                    "Participant": p["name"],
-                    "Cour": p["trial"].split("–")[0].strip(),
-                    "Rôle": p["role"],
-                    "Moy. Camarades (/5)": round(peer_avg, 2),
-                    "Votes": len(p_peer)
-                })
-            if peer_rows:
-                df_peer = pd.DataFrame(peer_rows).sort_values(by="Moy. Camarades (/5)", ascending=False).reset_index(drop=True)
-                df_peer.index += 1
-                st.dataframe(df_peer, use_container_width=True)
-                st.download_button(
-                    "📥 Exporter le Classement Camarades (CSV)",
-                    df_peer.to_csv(index=True).encode("utf-8-sig"),
-                    file_name=f"prix_camarades_PMF1_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
-                    mime="text/csv"
-                )
-            else:
-                st.info("En attente des évaluations entre camarades.")
+    # Historique propre à l'évaluateur connecté uniquement
+    my_sent = [e for e in all_evals if normalize_text(e["evaluator"]) == user["norm_name"]]
+    if my_sent:
+        st.markdown("#### Mes évaluations déjà enregistrées")
+        for ev in reversed(my_sent):
+            st.markdown(f"""
+                <div class="feedback-card">
+                    <strong>{ev['target_name']}</strong> ({ev['target_role']} • {ev['target_trial']}) —
+                    <span style="color: #D4AF37; font-weight: 700;">{ev['avg_stars']}/5</span>
+                    <div style="font-size: 0.82rem; color: #A89F96;">{ev['timestamp']}</div>
+                    <div style="margin-top: 6px; font-size: 0.92rem;">{ev['comment'] if ev['comment'] else "<em>Sans commentaire.</em>"}</div>
+                </div>
+            """, unsafe_allow_html=True)
 
 # ==============================================================================
 # PIED DE PAGE
