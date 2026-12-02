@@ -227,7 +227,7 @@ CHAPTERS = {
             "Ecrire l'equation de la tangente : $y = f'(a)(x - a) + f(a)$",
             "Deriver un produit $(uv)'$ et un quotient $(u/v)'$ sans erreur de signe",
             "Deriver une composee affine $x \\mapsto g(ax + b)$ et $\\sqrt{u}$",
-            "Deduitre les variations de $f$ du signe de $f'(x)$ et identifier les extrema",
+            "Deduire les variations de $f$ du signe de $f'(x)$ et identifier les extrema",
         ],
         "formulas": [
             ("Equation de la tangente", "y = f'(a)(x - a) + f(a)"),
@@ -407,7 +407,7 @@ CHAPTERS = {
             "geometriques, calculer des sommes et etudier des suites auxiliaires."
         ),
         "notions": [
-            "Calculer les termes d'une suite explicite ou definie par recurrence $u_{n+1} = f(u_n)",
+            "Calculer les termes d'une suite explicite ou definie par recurrence $u_{n+1} = f(u_n)$",
             "Etudier les variations avec $u_{n+1} - u_n$ ou $\\frac{u_{n+1}}{u_n}$ (si termes $> 0$)",
             "Utiliser les formules du terme general et de la somme (arithmetique / geometrique)",
             "Demontrer qu'une suite auxiliaire $v_n$ est geometrique ou arithmetique",
@@ -514,3 +514,375 @@ CHAPTERS = {
         ),
         "exercises": {
             "Facile": {
+                "title": "Produit scalaire et orthogonalite",
+                "statement": (
+                    "Dans un repere orthonorme, on donne $\\vec{u}(3 ; -2)$ et $\\vec{v}(4 ; 6)$. "
+                    "Calculer $\\vec{u} \\cdot \\vec{v}$ et verifier si les vecteurs sont orthogonaux."
+                ),
+                "guide": [
+                    "Etape 1 : Calcule $xx' + yy'$.",
+                    "Etape 2 : Conclure a l'aide de la caracterisation par produit scalaire nul.",
+                ],
+                "draft": [
+                    "$$\\vec{u} \\cdot \\vec{v} = 3 \\times 4 + (-2) \\times 6 = 12 - 12 = 0$$",
+                    "Le produit scalaire est nul, donc les vecteurs $\\vec{u}$ et $\\vec{v}$ **sont orthogonaux**.",
+                ],
+            },
+            "Moyen": {
+                "title": "Calcul d'une longueur avec Al-Kashi",
+                "statement": (
+                    "Dans un triangle $ABC$, on a $AB = 5$, $AC = 7$ et $\\widehat{BAC} = \\frac{\\pi}{3}$. "
+                    "Calculer la longueur $BC$."
+                ),
+                "guide": [
+                    "Etape 1 : Ecris la relation d'Al-Kashi exprimee en $BC^2$.",
+                    "Etape 2 : Remplace $\\cos\\left(\\frac{\\pi}{3}\\right)$ par $\\frac{1}{2}$.",
+                ],
+                "draft": [
+                    "D'apres le theoreme d'Al-Kashi dans le triangle $ABC$ :",
+                    "$$BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cos\\left(\\frac{\\pi}{3}\\right) = 25 + 49 - 2 \\times 5 \\times 7 \\times \\frac{1}{2} = 74 - 35 = 39$$",
+                    "Comme $BC > 0$, on obtient $BC = \\sqrt{39}$.",
+                ],
+            },
+            "Difficile": {
+                "title": "Ensemble de points caracterise par un produit scalaire (DS AEFE)",
+                "statement": (
+                    "Soient $A$ et $B$ deux points distincts du plan. Determiner l'ensemble des points $M$ "
+                    "tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$."
+                ),
+                "guide": [
+                    "Etape 1 : Interprete $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$ en termes d'angle droit.",
+                    "Etape 2 : Relie le sommet d'un angle droit s'appuyant sur $[AB]$ au cercle de diametre $[AB]$.",
+                ],
+                "draft": [
+                    "Si $M = A$ ou $M = B$, l'un des vecteurs est nul donc $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$.",
+                    "Pour $M \\notin \\{A, B\\}$, $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$ equivaut a ce que "
+                    "les droites $(MA)$ et $(MB)$ soient perpendiculaires.",
+                    "L'ensemble des points $M$ cherches est donc **le cercle de diametre $[AB]$**.",
+                ],
+            },
+        },
+        "quiz": {
+            "q": "Quelle est la valeur de $\\cos\\left(\\frac{5\\pi}{6}\\right)$ ?",
+            "opts": ["$-\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$"],
+            "ans": 0,
+            "exp": "Comme $\\frac{5\\pi}{6} = \\pi - \\frac{\\pi}{6}$, on a $\\cos\\left(\\frac{5\\pi}{6}\\right) = -\\cos\\left(\\frac{\\pi}{6}\\right) = -\\frac{\\sqrt{3}}{2}$.",
+        },
+    },
+    "Probabilites conditionnelles & Variables aleatoires": {
+        "display_title": "Probabilites conditionnelles & Variables aleatoires",
+        "resume": (
+            "Exploiter un arbre pondere, appliquer probabilites conditionnelles et totales, "
+            "et calculer esperance, variance et ecart-type."
+        ),
+        "notions": [
+            "Lire et completer un arbre pondere (somme des branches issues d'un noeud = $1$)",
+            "Calculer $P(A \\cap B) = P(A) \\times P_A(B)$",
+            "Appliquer la formule des probabilites totales",
+            "Calculer $E(X)$, $V(X)$ et $\\sigma(X)$ pour une variable aleatoire discrete",
+        ],
+        "formulas": [
+            ("Probabilite conditionnelle", "P_A(B) = \\frac{P(A \\cap B)}{P(A)} \\; (P(A) > 0), \\qquad P(A \\cap B) = P(A)P_A(B)"),
+            ("Probabilites totales", "P(B) = \\sum P(A_i \\cap B)"),
+            ("Esperance & variance", "E(X) = \\sum x_i p_i, \\qquad V(X) = E(X^2) - [E(X)]^2, \\qquad \\sigma(X) = \\sqrt{V(X)}"),
+        ],
+        "reflex": (
+            "Le long d'une branche d'arbre, on **multiplie** ; entre plusieurs branches "
+            "disjointes menant a un meme evenement, on **additionne**."
+        ),
+        "pitfall": (
+            "Ne jamais confondre $P_A(B)$ (probabilite de $B$ sachant $A$) et $P_B(A)$ "
+            "(probabilite de $A$ sachant $B$)."
+        ),
+        "exercises": {
+            "Facile": {
+                "title": "Intersection sur un arbre pondere",
+                "statement": (
+                    "Dans une urne, $40\\%$ des boules sont rouges ($R$) et $60\\%$ sont bleues ($B$). "
+                    "Parmi les boules rouges, $25\\%$ portent un numero gagnant ($G$). Calculer $P(R \\cap G)$."
+                ),
+                "guide": [
+                    "Etape 1 : Identifie $P(R) = 0,4$ et $P_R(G) = 0,25$.",
+                    "Etape 2 : Multiplie les deux probabilites.",
+                ],
+                "draft": [
+                    "On a $P(R) = 0,4$ et $P_R(G) = 0,25$.",
+                    "$$P(R \\cap G) = P(R) \\times P_R(G) = 0,4 \\times 0,25 = 0,1$$",
+                ],
+            },
+            "Moyen": {
+                "title": "Esperance d'une variable aleatoire",
+                "statement": (
+                    "Une variable aleatoire $X$ prend les valeurs $-2$, $1$ et $5$ avec les "
+                    "probabilites respectives $0,2$, $0,5$ et $0,3$. Calculer $E(X)$."
+                ),
+                "guide": [
+                    "Etape 1 : Verifie que la somme des probabilites vaut $1$.",
+                    "Etape 2 : Calcule $\\sum x_i p_i$.",
+                ],
+                "draft": [
+                    "La somme des probabilites vaut $0,2 + 0,5 + 0,3 = 1$.",
+                    "$$E(X) = (-2) \\times 0,2 + 1 \\times 0,5 + 5 \\times 0,3 = -0,4 + 0,5 + 1,5 = 1,6$$",
+                ],
+            },
+            "Difficile": {
+                "title": "Probabilite conditionnelle inversee (DS AEFE)",
+                "statement": (
+                    "Deux urnes $U_1$ et $U_2$ sont choisies au hasard avec probabilite $0,5$ chacune. "
+                    "$U_1$ contient $3$ boules rouges et $1$ noire ; $U_2$ contient $1$ boule rouge et $3$ noires. "
+                    "On tire une boule rouge : quelle est la probabilite qu'elle provienne de $U_1$ ?"
+                ),
+                "guide": [
+                    "Etape 1 : Calcule $P(R)$ par la formule des probabilites totales.",
+                    "Etape 2 : Calcule $P_R(U_1) = \\frac{P(U_1 \\cap R)}{P(R)}$.",
+                ],
+                "draft": [
+                    "On a $P(U_1) = P(U_2) = 0,5$, $P_{U_1}(R) = \\frac{3}{4}$ et $P_{U_2}(R) = \\frac{1}{4}$.",
+                    "D'apres la formule des probabilites totales :",
+                    "$$P(R) = P(U_1)P_{U_1}(R) + P(U_2)P_{U_2}(R) = 0,5 \\times \\frac{3}{4} + 0,5 \\times \\frac{1}{4} = 0,375 + 0,125 = 0,5$$",
+                    "On en deduit la probabilite conditionnelle recherchee :",
+                    "$$P_R(U_1) = \\frac{P(U_1 \\cap R)}{P(R)} = \\frac{0,375}{0,5} = 0,75$$",
+                ],
+            },
+        },
+        "quiz": {
+            "q": "Si $P(A) = 0,5$, $P(B) = 0,4$ et $A \\cap B = \\emptyset$, que vaut $P(A \\cup B)$ ?",
+            "opts": ["$0,9$", "$0,2$", "$0,1$"],
+            "ans": 0,
+            "exp": "Comme $A$ et $B$ sont disjoints, $P(A \\cup B) = P(A) + P(B) = 0,5 + 0,4 = 0,9$.",
+        },
+    },
+}
+
+
+# ==============================================================================
+# GRAPHIQUES VISUELS PAR CHAPITRE
+# ==============================================================================
+def render_visual(chapter_key: str):
+    fig, ax = plt.subplots(figsize=(6.2, 3.2), dpi=120)
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FCFBF9")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#9AA5B4")
+    ax.spines["bottom"].set_color("#9AA5B4")
+    ax.tick_params(colors="#334155", labelsize=9)
+
+    if chapter_key == "Second degre":
+        x = np.linspace(-1.5, 5.5, 300)
+        y = (x - 1) * (x - 3)
+        ax.plot(x, y, color="#1E3A5F", linewidth=2.3, label="P(x) = (x - 1)(x - 3)")
+        ax.axhline(0, color="#64748B", linewidth=1)
+        ax.scatter([1, 3, 2], [0, 0, -1], color=["#C85A32", "#C85A32", "#2A6F54"], zorder=5)
+        ax.annotate("Sommet (2 ; -1)", xy=(2, -1), xytext=(2.45, -1.55), fontsize=8.5, color="#2A6F54")
+        ax.set_title("Parabole (a > 0) et racines", fontsize=10.5, color="#162238", pad=10)
+        ax.legend(frameon=False, fontsize=8.5)
+
+    elif chapter_key == "Derivation & Etude de fonctions":
+        x = np.linspace(-1.0, 3.2, 300)
+        y = 0.4 * (x - 1) ** 3 - 1.5 * (x - 1) + 1
+        tang = -1.5 * (x - 1) + 1
+        ax.plot(x, y, color="#1E3A5F", linewidth=2.3, label="Courbe C_f")
+        ax.plot(x, tang, "--", color="#C85A32", linewidth=1.8, label="Tangente en x = 1")
+        ax.scatter([1], [1], color="#C85A32", zorder=5)
+        ax.set_ylim(-2.2, 4.0)
+        ax.set_title("Tangente et pente f '(a)", fontsize=10.5, color="#162238", pad=10)
+        ax.legend(frameon=False, fontsize=8.5)
+
+    elif chapter_key == "Fonction exponentielle":
+        x = np.linspace(-2.5, 2.2, 300)
+        ax.plot(x, np.exp(x), color="#1E3A5F", linewidth=2.3, label="y = exp(x)")
+        ax.plot(x, np.exp(-x), "--", color="#2A6F54", linewidth=2.0, label="y = exp(-x)")
+        ax.axhline(0, color="#64748B", linewidth=0.9)
+        ax.scatter([0], [1], color="#C85A32", zorder=5)
+        ax.set_ylim(-0.4, 7.2)
+        ax.set_title("Exponentielles croissante et decroisssante", fontsize=10.5, color="#162238", pad=10)
+        ax.legend(frameon=False, fontsize=8.5)
+
+    elif chapter_key == "Suites numeriques":
+        n = np.arange(0, 9)
+        u_n = 3 - 2 * (0.5**n)
+        ax.plot(n, u_n, "o-", color="#1E3A5F", linewidth=2.2, markersize=6, label="u_n = 3 - 2(0,5)^n")
+        ax.axhline(3, linestyle=":", color="#C85A32", linewidth=1.5, label="Palier = 3")
+        ax.set_ylim(0, 3.7)
+        ax.set_xlabel("Rang n", fontsize=9, color="#334155")
+        ax.set_title("Evolution d'une suite terme a terme", fontsize=10.5, color="#162238", pad=10)
+        ax.legend(frameon=False, fontsize=8.5)
+
+    else:
+        labels = ["P(A ∩ B)", "P(A ∩ B̄)", "P(Ā ∩ B)", "P(Ā ∩ B̄)"]
+        vals = [0.24, 0.36, 0.16, 0.24]
+        colors = ["#1E3A5F", "#4A77A8", "#2A6F54", "#94A3B8"]
+        ax.bar(labels, vals, color=colors, width=0.52)
+        ax.set_ylim(0, 0.48)
+        ax.set_title("Repartition des probabilites (somme = 1)", fontsize=10.5, color="#162238", pad=10)
+
+    plt.tight_layout()
+    st.pyplot(fig, use_container_width=True)
+    plt.close(fig)
+
+
+# ==============================================================================
+# BARRE LATERALE : CHAPITRES & VALIDATION DES NOTIONS
+# ==============================================================================
+chapter_keys = list(CHAPTERS.keys())
+chapter_titles = [CHAPTERS[k]["display_title"] for k in chapter_keys]
+
+with st.sidebar:
+    st.markdown("### Chapitres — Spe 1ere")
+    selected_title = st.radio(
+        "Selectionne un chapitre :",
+        chapter_titles,
+        label_visibility="collapsed",
+    )
+    selected_chapter = chapter_keys[chapter_titles.index(selected_title)]
+    chapter_data = CHAPTERS[selected_chapter]
+
+    st.divider()
+    st.markdown("### Validation des notions")
+    checked_count = 0
+    for idx, notion in enumerate(chapter_data["notions"]):
+        if st.checkbox(notion, key=f"notion_{selected_chapter}_{idx}"):
+            checked_count += 1
+
+    total_notions = len(chapter_data["notions"])
+    st.progress(checked_count / total_notions)
+    st.caption(f"{checked_count} / {total_notions} notions cochees")
+
+
+# ==============================================================================
+# CORPS PRINCIPAL
+# ==============================================================================
+st.markdown(
+    f"""
+    <div class="hero-banner">
+        <span class="pill-tag">Premiere Generale • Specialite Mathematiques</span>
+        <span class="pill-tag">Preparation DS AEFE & Bac</span>
+        <h1 style="margin: 8px 0 6px 0; font-size: 2.05rem;">{chapter_data["display_title"]}</h1>
+        <p style="margin: 0; color: #334155; font-size: 1rem;">{chapter_data["resume"]}</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+tab_fiche, tab_exos, tab_quiz = st.tabs([
+    "1. Fiche Visuelle & Notions",
+    "2. Exercices Guides & Redaction Type",
+    "3. Mini-Quiz Express",
+])
+
+# ------------------------------------------------------------------------------
+# ONGLET 1 : FORMULES, REPERE VISUEL & REFLEXES
+# ------------------------------------------------------------------------------
+with tab_fiche:
+    col_g, col_d = st.columns([1.25, 1])
+
+    with col_g:
+        st.markdown('<div class="soft-card">', unsafe_allow_html=True)
+        st.markdown("### Formules essentielles")
+        for label, latex_expr in chapter_data["formulas"]:
+            st.markdown('<div class="formula-box">', unsafe_allow_html=True)
+            st.markdown(f"**{label}**")
+            st.latex(latex_expr)
+            st.markdown("</div>", unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        st.markdown(
+            f'<div class="tip-box"><strong>Reflexe visuel :</strong> {chapter_data["reflex"]}</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            f'<div class="warn-box"><strong>Piege classique en DS :</strong> {chapter_data["pitfall"]}</div>',
+            unsafe_allow_html=True,
+        )
+
+    with col_d:
+        st.markdown('<div class="soft-card">', unsafe_allow_html=True)
+        st.markdown("### Repere visuel")
+        render_visual(selected_chapter)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        if checked_count < total_notions:
+            st.info(
+                "Conseil : valide les notions dans le menu de gauche avant de passer aux "
+                "exercices difficiles pour bien ancrer les automatismes."
+            )
+        else:
+            st.success("Toutes les notions de ce chapitre sont cochees : tu peux passer aux exercices !")
+
+# ------------------------------------------------------------------------------
+# ONGLET 2 : EXERCICES PROGRESSIFS, GUIDAGE ET REDACTION TYPE
+# ------------------------------------------------------------------------------
+with tab_exos:
+    st.markdown("### Exercices progressifs (Facile / Moyen / Difficile)")
+    diff_choice = st.segmented_control(
+        "Choisis le niveau :",
+        options=["Facile", "Moyen", "Difficile"],
+        default="Moyen",
+        key=f"seg_{selected_chapter}",
+    )
+
+    ex = chapter_data["exercises"][diff_choice]
+    step_key = f"step_{selected_chapter}_{diff_choice}"
+    draft_key = f"draft_{selected_chapter}_{diff_choice}"
+
+    if step_key not in st.session_state:
+        st.session_state[step_key] = 0
+    if draft_key not in st.session_state:
+        st.session_state[draft_key] = False
+
+    st.markdown('<div class="soft-card">', unsafe_allow_html=True)
+    st.markdown(f"**{ex['title']}** — *Niveau {diff_choice}*")
+    st.markdown(ex["statement"])
+    st.markdown("</div>", unsafe_allow_html=True)
+
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        if st.button("Etape guidee suivante", key=f"b_step_{selected_chapter}_{diff_choice}", use_container_width=True):
+            if st.session_state[step_key] < len(ex["guide"]):
+                st.session_state[step_key] += 1
+    with c2:
+        if st.button("Afficher / masquer la redaction type", key=f"b_draft_{selected_chapter}_{diff_choice}", use_container_width=True):
+            st.session_state[draft_key] = not st.session_state[draft_key]
+    with c3:
+        if st.button("Reinitialiser", key=f"b_rst_{selected_chapter}_{diff_choice}", use_container_width=True):
+            st.session_state[step_key] = 0
+            st.session_state[draft_key] = False
+
+    for i in range(st.session_state[step_key]):
+        st.markdown(f'<div class="tip-box">{ex["guide"][i]}</div>', unsafe_allow_html=True)
+
+    if st.session_state[draft_key]:
+        st.markdown('<div class="redaction-box">', unsafe_allow_html=True)
+        st.markdown("**Idee de redaction propre :**")
+        for block in ex["draft"]:
+            if block.startswith("$$") and block.endswith("$$"):
+                st.latex(block[2:-2].strip())
+            else:
+                st.markdown(block)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+# ------------------------------------------------------------------------------
+# ONGLET 3 : MINI-QUIZ EXPRESS
+# ------------------------------------------------------------------------------
+with tab_quiz:
+    st.markdown("### Mini-Quiz de verification")
+    quiz = chapter_data["quiz"]
+
+    st.markdown('<div class="soft-card">', unsafe_allow_html=True)
+    st.markdown(f"**Question :** {quiz['q']}")
+    ans = st.radio(
+        "Selectionne une reponse :",
+        quiz["opts"],
+        index=None,
+        key=f"q_radio_{selected_chapter}",
+    )
+
+    if st.button("Valider ma reponse", key=f"q_btn_{selected_chapter}"):
+        if ans is None:
+            st.warning("Choisis d'abord une proposition.")
+        elif quiz["opts"].index(ans) == quiz["ans"]:
+            st.success(f"Exact ! {quiz['exp']}")
+        else:
+            st.error(f"A revoir : {quiz['exp']}")
+    st.markdown("</div>", unsafe_allow_html=True)
