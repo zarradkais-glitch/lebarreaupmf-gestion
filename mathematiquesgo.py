@@ -1,4 +1,3 @@
-import numpy as np
 import streamlit as st
 
 # ==============================================================================
@@ -226,7 +225,7 @@ CHAPTERS = {
             "Ecrire l'equation de la tangente : $y = f'(a)(x - a) + f(a)$",
             "Deriver un produit $(uv)'$ et un quotient $(u/v)'$ sans erreur de signe",
             "Deriver une composee affine $x \\mapsto g(ax + b)$ et $\\sqrt{u}$",
-            "Deduire les variations de $f$ du signe de $f'(x)$ et identifier les extrema",
+            "Deduitre les variations de $f$ du signe de $f'(x)$ et identifier les extrema",
         ],
         "formulas": [
             ("Equation de la tangente", "y = f'(a)(x - a) + f(a)"),
@@ -655,70 +654,59 @@ CHAPTERS = {
 
 
 # ==============================================================================
-# GRAPHIQUES VISUELS PAR CHAPITRE
+# REPERES VISUELS NATIFS STREAMLIT (SANS DEPENDANCE EXTERNE)
 # ==============================================================================
 def render_visual(chapter_key: str):
-    fig, ax = plt.subplots(figsize=(6.2, 3.2), dpi=120)
-    fig.patch.set_facecolor("#FFFFFF")
-    ax.set_facecolor("#FCFBF9")
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#9AA5B4")
-    ax.spines["bottom"].set_color("#9AA5B4")
-    ax.tick_params(colors="#334155", labelsize=9)
-
     if chapter_key == "Second degre":
-        x = np.linspace(-1.5, 5.5, 300)
-        y = (x - 1) * (x - 3)
-        ax.plot(x, y, color="#1E3A5F", linewidth=2.3, label="P(x) = (x - 1)(x - 3)")
-        ax.axhline(0, color="#64748B", linewidth=1)
-        ax.scatter([1, 3, 2], [0, 0, -1], color=["#C85A32", "#C85A32", "#2A6F54"], zorder=5)
-        ax.annotate("Sommet (2 ; -1)", xy=(2, -1), xytext=(2.45, -1.55), fontsize=8.5, color="#2A6F54")
-        ax.set_title("Parabole (a > 0) et racines", fontsize=10.5, color="#162238", pad=10)
-        ax.legend(frameon=False, fontsize=8.5)
+        xs = [i * 0.5 for i in range(-4, 11)]
+        data = {x: (x - 1) * (x - 3) for x in xs}
+        st.line_chart(data, height=230)
+        st.caption("Parabole P(x) = (x - 1)(x - 3) : racines en 1 et 3, sommet en (2 ; -1).")
 
     elif chapter_key == "Derivation & Etude de fonctions":
-        x = np.linspace(-1.0, 3.2, 300)
-        y = 0.4 * (x - 1) ** 3 - 1.5 * (x - 1) + 1
-        tang = -1.5 * (x - 1) + 1
-        ax.plot(x, y, color="#1E3A5F", linewidth=2.3, label="Courbe C_f")
-        ax.plot(x, tang, "--", color="#C85A32", linewidth=1.8, label="Tangente en x = 1")
-        ax.scatter([1], [1], color="#C85A32", zorder=5)
-        ax.set_ylim(-2.2, 4.0)
-        ax.set_title("Tangente et pente f '(a)", fontsize=10.5, color="#162238", pad=10)
-        ax.legend(frameon=False, fontsize=8.5)
+        xs = [i * 0.5 for i in range(-2, 7)]
+        data = {
+            x: {
+                "Courbe C_f": round(0.4 * (x - 1) ** 3 - 1.5 * (x - 1) + 1, 2),
+                "Tangente en 1": round(-1.5 * (x - 1) + 1, 2),
+            }
+            for x in xs
+        }
+        st.line_chart(data, height=230)
+        st.caption("La tangente en x = 1 a pour coefficient directeur f '(1) = -1,5.")
 
     elif chapter_key == "Fonction exponentielle":
-        x = np.linspace(-2.5, 2.2, 300)
-        ax.plot(x, np.exp(x), color="#1E3A5F", linewidth=2.3, label="y = exp(x)")
-        ax.plot(x, np.exp(-x), "--", color="#2A6F54", linewidth=2.0, label="y = exp(-x)")
-        ax.axhline(0, color="#64748B", linewidth=0.9)
-        ax.scatter([0], [1], color="#C85A32", zorder=5)
-        ax.set_ylim(-0.4, 7.2)
-        ax.set_title("Exponentielles croissante et decroisssante", fontsize=10.5, color="#162238", pad=10)
-        ax.legend(frameon=False, fontsize=8.5)
+        xs = [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]
+        e_val = 2.718281828
+        data = {
+            x: {
+                "exp(x)": round(e_val**x, 2),
+                "exp(-x)": round(e_val ** (-x), 2),
+            }
+            for x in xs
+        }
+        st.line_chart(data, height=230)
+        st.caption("exp(x) croit strictement sur R, tandis que exp(-x) decroit strictement sur R.")
 
     elif chapter_key == "Suites numeriques":
-        n = np.arange(0, 9)
-        u_n = 3 - 2 * (0.5**n)
-        ax.plot(n, u_n, "o-", color="#1E3A5F", linewidth=2.2, markersize=6, label="u_n = 3 - 2(0,5)^n")
-        ax.axhline(3, linestyle=":", color="#C85A32", linewidth=1.5, label="Palier = 3")
-        ax.set_ylim(0, 3.7)
-        ax.set_xlabel("Rang n", fontsize=9, color="#334155")
-        ax.set_title("Evolution d'une suite terme a terme", fontsize=10.5, color="#162238", pad=10)
-        ax.legend(frameon=False, fontsize=8.5)
+        data = {
+            f"u_{n}": round(3 - 2 * (0.5**n), 3)
+            for n in range(0, 9)
+        }
+        st.line_chart(data, height=230)
+        st.caption("Suite u_n = 3 - 2(0,5)^n : approche progressivement de la valeur 3.")
 
     else:
-        labels = ["P(A ∩ B)", "P(A ∩ B̄)", "P(Ā ∩ B)", "P(Ā ∩ B̄)"]
-        vals = [0.24, 0.36, 0.16, 0.24]
-        colors = ["#1E3A5F", "#4A77A8", "#2A6F54", "#94A3B8"]
-        ax.bar(labels, vals, color=colors, width=0.52)
-        ax.set_ylim(0, 0.48)
-        ax.set_title("Repartition des probabilites (somme = 1)", fontsize=10.5, color="#162238", pad=10)
-
-    plt.tight_layout()
-    st.pyplot(fig, use_container_width=True)
-    plt.close(fig)
+        st.bar_chart(
+            {
+                "P(A ∩ B)": 0.24,
+                "P(A ∩ B̄)": 0.36,
+                "P(Ā ∩ B)": 0.16,
+                "P(Ā ∩ B̄)": 0.24,
+            },
+            height=230,
+        )
+        st.caption("Repartition des quatre issues disjointes (somme totale = 1,00).")
 
 
 # ==============================================================================
