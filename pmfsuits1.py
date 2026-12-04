@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# DESIGN CLAIR, LUMINEUX ET CONTRASTÉ
+# DESIGN CLAIR, LUMINEUX & CONTRASTÉ
 # ==============================================================================
 st.markdown(
     """
@@ -170,9 +170,7 @@ def normalize_words(text: str) -> Counter:
     without_accents = "".join(
         ch for ch in cleaned if unicodedata.category(ch) != "Mn"
     )
-    # Minuscules + séparation des mots (ignore tirets, apostrophes, ponctuation)
     words_only = re.sub(r"[^a-zA-Z0-9\s]", " ", without_accents.lower())
-    # Tolérance légère sur les variantes orthographiques fréquentes (ex: fekih/feki, darghouth/dargouth)
     normalized_tokens = []
     for tok in words_only.split():
         t = tok.replace("h", "") if len(tok) > 1 else tok
@@ -230,7 +228,7 @@ PROCES_STYLES = {
 
 
 # ==============================================================================
-# BASE OFFICIELLE MISE À JOUR + ORDRE DE PASSAGE
+# BASE OFFICIELLE (MISE À JOUR_2) + ORDRES DE PASSAGE
 # ==============================================================================
 ASSIGNMENTS_DB = [
     # --- PROCÈS 1 : L'affaire des viols de Mazan (S1C1) ---
@@ -969,10 +967,10 @@ def find_assignments(query: str) -> list[dict]:
 st.markdown(
     """
     <div class="hero-clear">
-        <span class="clear-tag">Le Barreau PMF • Liste Officielle Mise à Jour</span>
+        <span class="clear-tag">Le Barreau PMF • Mise à Jour 2</span>
         <h1>PMFSUITS 1.0</h1>
         <p style="margin: 6px 0 0 0; font-size: 1rem; color: #334155; font-weight: 500;">
-            Renseigne ton nom et ton prénom dans n'importe quel ordre pour découvrir ton rôle et ton ordre de passage
+            Entre ton nom et ton prénom dans n'importe quel ordre pour découvrir ton rôle et ton ordre de passage
         </p>
     </div>
     """,
@@ -983,7 +981,7 @@ with st.form("lookup_form", clear_on_submit=False):
     st.markdown("### 🔎 Rechercher mon rôle")
     user_input = st.text_input(
         "Nom et Prénom :",
-        placeholder="Ex : Ines Ammar ou Ammar Ines (majuscules ou minuscules)",
+        placeholder="Ex : Ines Ammar ou Ammar Ines",
         label_visibility="collapsed",
     )
     submitted = st.form_submit_button("Afficher mon rôle", use_container_width=True)
