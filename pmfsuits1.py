@@ -1,246 +1,942 @@
-import streamlit as st
+import re
 import unicodedata
+import streamlit as st
 
-# Configuration de la page
+# ==============================================================================
+# CONFIGURATION DE LA PAGE
+# ==============================================================================
 st.set_page_config(
-    page_title="Espace Participants | Le Barreau - PMF",
+    page_title="PMFSUITS 1.0 — Portail des Rôles | Le Barreau PMF",
     page_icon="⚖️",
-    layout="centered"
+    layout="centered",
+    initial_sidebar_state="collapsed",
 )
 
-# Esthétique sombre, chocolat, champagne et or
-st.markdown("""
+# ==============================================================================
+# DESIGN COLORÉ, LUMINEUX & ÉLÉGANT (LE BARREAU PMF)
+# ==============================================================================
+st.markdown(
+    """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     .stApp {
-        background-color: #120F0D;
-        color: #F5F2EF;
+        background: radial-gradient(circle at top left, #FFFDF7 0%, #F4EFE6 48%, #EBF0F7 100%);
+        color: #162033;
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
     h1, h2, h3 {
-        font-family: 'Playfair Display', serif !important;
-        color: #E6D5C3 !important;
+        font-family: 'Cinzel', serif !important;
+        letter-spacing: 0.03em;
     }
-    .luxury-card {
-        background-color: #1A1613;
-        border: 1px solid #2C2420;
-        border-radius: 12px;
-        padding: 24px;
-        margin-bottom: 18px;
-        box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+
+    .hero-suits {
+        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 52%, #7C2D12 100%);
+        border: 2px solid #D4AF37;
+        border-radius: 20px;
+        padding: 28px 26px;
+        text-align: center;
+        color: #FFFFFF;
+        margin-bottom: 22px;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
     }
-    .gold-label {
-        color: #D4AF37;
-        font-size: 0.78rem;
+
+    .hero-suits h1 {
+        color: #FFFFFF !important;
+        font-size: 2.15rem;
+        margin: 8px 0 6px 0;
+    }
+
+    .gold-badge {
+        display: inline-block;
+        background: rgba(212, 175, 55, 0.22);
+        color: #FDE68A;
+        border: 1px solid #D4AF37;
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        letter-spacing: 1.4px;
-        font-weight: 600;
-        margin-bottom: 6px;
     }
-    .role-value {
-        color: #F5F2EF;
-        font-size: 1.15rem;
-        font-weight: 500;
+
+    .search-panel {
+        background: #FFFFFF;
+        border: 1.5px solid #E2D9C8;
+        border-radius: 16px;
+        padding: 22px 24px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        margin-bottom: 18px;
     }
-    .stTextInput > div > div > input {
-        background-color: #120F0D;
-        color: #F5F2EF;
-        border: 1px solid #3A2F29;
-        border-radius: 8px;
-        padding: 12px 14px;
+
+    .role-card {
+        background: #FFFFFF;
+        border-radius: 18px;
+        padding: 24px 26px;
+        margin-top: 14px;
+        margin-bottom: 16px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+        border: 1.5px solid #E5E7EB;
     }
-    .stTextInput > div > div > input:focus {
-        border-color: #D4AF37;
+
+    .cat-pill {
+        display: inline-block;
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 10px;
     }
-    .stButton > button, .stFormSubmitButton > button {
-        width: 100%;
-        background: linear-gradient(135deg, #D4AF37 0%, #AA8225 100%);
-        color: #120F0D;
-        font-weight: 600;
-        border: none;
-        border-radius: 8px;
-        padding: 11px 18px;
-        letter-spacing: 0.5px;
+
+    .info-strip {
+        background: #F8FAFC;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 12px;
+        border-left: 4px solid #1E3A8A;
     }
-    .stButton > button:hover, .stFormSubmitButton > button:hover {
-        opacity: 0.95;
-        color: #120F0D;
+
+    .stButton > button {
+        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #9A3412 100%) !important;
+        color: #FFFFFF !important;
+        border: 1px solid #D4AF37 !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+        padding: 10px 20px !important;
+        font-size: 1rem !important;
+        transition: transform 0.15s ease;
+    }
+
+    .stButton > button:hover {
+        transform: translateY(-1px);
+        opacity: 0.95 !important;
+    }
+
+    .footer-barreau {
+        text-align: center;
+        font-size: 0.82rem;
+        color: #475569;
+        margin-top: 28px;
+        padding-top: 14px;
+        border-top: 1px solid #CBD5E1;
     }
     </style>
-""", unsafe_allow_html=True)
+    """,
+    unsafe_allow_html=True,
+)
 
-# Base de données complète extraite de la répartition des rôles
-ROLES_DB = [
-    # Procès 1 – L'affaire des viols de Mazan (S1C1)
-    {"name": "Alyssa Aicha Farah", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Juge", "category": "Rôle institutionnel", "description": "Membre du collège des juges (3 places sur ce procès)."},
-    {"name": "Ilef Cherif", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Juge", "category": "Rôle institutionnel", "description": "Membre du collège des juges (3 places sur ce procès)."},
-    {"name": "Arij Rdissi", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Juge", "category": "Rôle institutionnel", "description": "Membre du collège des juges (3 places sur ce procès)."},
-    {"name": "Yasmine Ben Ali", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Greffier", "category": "Rôle institutionnel", "description": "Rôle institutionnel d'audience."},
-    {"name": "Camillia Kanzari", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente l'accusation / le ministère public."},
-    {"name": "Eya Allouch", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente l'accusation / le ministère public."},
-    {"name": "Yasmine Oudi", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Assure la défense."},
-    {"name": "Mehdi Cherif", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Assure la défense."},
-    {"name": "Khadija Ben Haj Yahia", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Dominik Pelicourt", "category": "Personnage nominatif", "description": "Accusé principal."},
-    {"name": "Sarra Sassi", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Giselda Pelicourt", "category": "Personnage nominatif", "description": "Victime."},
-    {"name": "Nour Jedidi", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Carol-Ann Darianov", "category": "Personnage nominatif", "description": "Fille du couple."},
-    {"name": "Dina Mzoughi", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Davy Pelicourt", "category": "Personnage nominatif", "description": "Fils du couple."},
-    {"name": "Jude Bouasker", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Florio Pelicourt", "category": "Personnage nominatif", "description": "Fils du couple."},
-    {"name": "Celia Menaa", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Joëllian Pelicourt", "category": "Personnage nominatif", "description": "Frère de Dominik Pelicourt."},
-    {"name": "Rimes Nahlaoui", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Ginetta Pelicourt", "category": "Personnage nominatif", "description": "Demi-sœur de l'accusé principal."},
-    {"name": "Alya Hadj Ali", "trial": "Procès 1 – L'affaire des viols de Mazan (S1C1)", "role": "Alyss Lefévrel", "category": "Personnage nominatif", "description": "Ancienne collègue de l'accusé."},
 
-    # Procès 2 – L'affaire Sacco Vanzetti (S1C2)
-    {"name": "Lara", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside l'audience."},
-    {"name": "Mayara Hamaoui", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Greffier", "category": "Rôle institutionnel", "description": "Assure le suivi de la procédure."},
-    {"name": "Sarra Bouraoui", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente l'État."},
-    {"name": "Fares Fitouri", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente l'État."},
-    {"name": "Maya Aissa", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Défend les accusés."},
-    {"name": "Selima Bouchoucha", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Défend les accusés."},
-    {"name": "Elyes Torjemane", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Nicola Sacco", "category": "Personnage nominatif", "description": "Accusé — Cordonnier italien et militant anarchiste."},
-    {"name": "Abdeljaoued Tesnime", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Bartolomeo Vanzetti", "category": "Personnage nominatif", "description": "Accusé — Marchand de poisson italien et militant anarchiste."},
-    {"name": "Moncef Taoufik Mzabi", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Lewis Wade", "category": "Personnage nominatif", "description": "Employé de l'usine."},
-    {"name": "Lydia Meddeb", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Capitaine William Proctor", "category": "Personnage nominatif", "description": "Officier de police."},
-    {"name": "Sarra Ben Jalel", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Shelley Neal", "category": "Personnage nominatif", "description": "Commerçant."},
-    {"name": "Mariem Baya Jeddi", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Giuseppe Andrower", "category": "Personnage nominatif", "description": "Employé du consulat d'Italie à Boston."},
-    {"name": "Fares Ghali", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Placido Cappelletti", "category": "Personnage nominatif", "description": "Client."},
-    {"name": "Ines Ammar", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "Celestino Madeiros", "category": "Personnage nominatif", "description": "Criminel / Témoin."},
-    {"name": "Ines Boussaidi", "trial": "Procès 2 – L'affaire Sacco Vanzetti (S1C2)", "role": "James Hamilton", "category": "Personnage nominatif", "description": "Expert en balistique."},
+# ==============================================================================
+# NORMALISATION TOLÉRANTE (ACCENTS, H MUETS, DOUBLES CONSONNES, ORDRE NOM/PRÉNOM)
+# ==============================================================================
+def normalize_token(text: str) -> str:
+    cleaned = unicodedata.normalize("NFD", str(text))
+    without_accents = "".join(
+        ch for ch in cleaned if unicodedata.category(ch) != "Mn"
+    )
+    lowered = " ".join(without_accents.lower().strip().split())
+    # Tolère les variantes orthographiques fréquentes (h muets, lettres doublées, k/q, y/i)
+    no_h = lowered.replace("h", "")
+    reduced = re.sub(r"([bcdfgjklmnpqrstvwxz])\1+", r"\1", no_h)
+    return reduced
 
-    # Procès 3 – L'affaire Napoléon Bonaparte (S1C3)
-    {"name": "Chahd Soussi", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside la haute cour."},
-    {"name": "Sarra Hamida", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside la haute cour."},
-    {"name": "Selima Mokrani", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside la haute cour."},
-    {"name": "Baya Haj Ali", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Greffier", "category": "Rôle institutionnel", "description": "Assure la rédaction des actes."},
-    {"name": "Sohane Wawrzynowski", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Soutient l'accusation d'État."},
-    {"name": "Lynda Mlaouhia", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Soutient l'accusation d'État."},
-    {"name": "Myriam Abbes", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Assure la défense de l'Empereur."},
-    {"name": "Yasmine Rahmouni", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Assure la défense de l'Empereur."},
-    {"name": "Mehdi Zenkri", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Napoléon Bonaparte", "category": "Personnage nominatif", "description": "Accusé — Ancien Empereur des Français."},
-    {"name": "Eya Haj Salem", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Madame de Staël", "category": "Personnage nominatif", "description": "Écrivaine et intellectuelle."},
-    {"name": "Yasmine Ben Rhouma", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Lazare Carnot", "category": "Personnage nominatif", "description": "Homme politique et ancien ministre de la Guerre."},
-    {"name": "Inès Stella Daly", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Benjamin Constant", "category": "Personnage nominatif", "description": "Homme politique et intellectuel libéral."},
-    {"name": "Selim Mzabi", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Jean-Jacques-Régis de Cambacérès", "category": "Personnage nominatif", "description": "Ancien deuxième consul."},
-    {"name": "Ahmed Kharrat", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Charles-Maurice de Talleyrand", "category": "Personnage nominatif", "description": "Diplomate et ancien ministre des Affaires étrangères."},
-    {"name": "Youssef Yaiche", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Pierre Daru", "category": "Personnage nominatif", "description": "Homme d'État et administrateur."},
-    {"name": "Yasmine Mahjoub", "trial": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)", "role": "Philippe-Paul de Ségur", "category": "Personnage nominatif", "description": "Général et historien militaire."},
 
-    # Procès 4 – L'affaire Nico Charcory (S1C4)
-    {"name": "Yasmine Fekih", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside le tribunal correctionnel."},
-    {"name": "Lyne Naouali", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside le tribunal correctionnel."},
-    {"name": "Sarah Zouiten", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside le tribunal correctionnel."},
-    {"name": "Kenza Smat", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Greffier", "category": "Rôle institutionnel", "description": "Assure le suivi d'audience."},
-    {"name": "Linda Habassi", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente le PNF / Ministère public."},
-    {"name": "Mahdi Hazgui", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente le PNF / Ministère public."},
-    {"name": "Zeineb Ben Tanfous", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Défend les prévenus."},
-    {"name": "Adam Bibi", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Défend les prévenus."},
-    {"name": "Adam Kazdaghli", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Nico Charcory", "category": "Personnage nominatif", "description": "Accusé — Ex-président de la République française."},
-    {"name": "Adam Feki", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Entropic Géant", "category": "Personnage nominatif", "description": "Ancien bras droit de Nico Charcory."},
-    {"name": "Sofia Zouari", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Fabrice Mangefeu", "category": "Personnage nominatif", "description": "Ancien ministre."},
-    {"name": "Sarra Behia Khedher", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Zakaria Takis", "category": "Personnage nominatif", "description": "Messager."},
-    {"name": "Emna Chargui", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Celia Cigar-Albinos", "category": "Personnage nominatif", "description": "Ex-épouse de Charcory."},
-    {"name": "Sarra Chaouach", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Cari Burgundi", "category": "Personnage nominatif", "description": "Épouse de Charcory."},
-    {"name": "Meriem Chargui", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Abdelaziz Snoussi", "category": "Personnage nominatif", "description": "Ancien bras droit de Kadhafi et chef des services secrets."},
-    {"name": "Selim Dargouth", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Laif Quebecfi", "category": "Personnage nominatif", "description": "Fils cadet de Mouammar Kadhafi."},
-    {"name": "Hamza Maalej", "trial": "Procès 4 – L'affaire Nico Charcory (S1C4)", "role": "Paolo Morine", "category": "Personnage nominatif", "description": "Commandant de l'Office central (OCLCIFF)."},
+def build_name_variants(full_name: str) -> set[str]:
+    norm = normalize_token(full_name)
+    parts = norm.split()
+    variants = {norm}
+    if len(parts) >= 2:
+        # Prénom + Nom et Nom + Prénom
+        variants.add(f"{parts[0]} {' '.join(parts[1:])}")
+        variants.add(f"{' '.join(parts[1:])} {parts[0]}")
+        # Inversion complète des mots
+        variants.add(" ".join(reversed(parts)))
+        # Premier prénom + dernier nom
+        variants.add(f"{parts[0]} {parts[-1]}")
+        variants.add(f"{parts[-1]} {parts[0]}")
+    return variants
 
-    # Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)
-    {"name": "Yassine Albouchi", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Juge", "category": "Rôle institutionnel", "description": "Préside la cour."},
-    {"name": "Youssef Sellami", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Greffier", "category": "Rôle institutionnel", "description": "Assure l'enregistrement des débats."},
-    {"name": "Skander Fatnassi", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente l'État."},
-    {"name": "Khalil Khelifi", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Procureur", "category": "Rôle institutionnel", "description": "Représente l'État."},
-    {"name": "Yassine Ben Ammar", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Assure la défense du médecin."},
-    {"name": "Idriss Zaafouri", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Avocat de la Défense", "category": "Rôle institutionnel", "description": "Assure la défense du médecin."},
-    {"name": "Fares Bettaieb", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Jack Kevorkian", "category": "Personnage nominatif", "description": "Accusé — Médecin et pathologiste américain."},
-    {"name": "Farah Borgi", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Janet Adkins", "category": "Personnage nominatif", "description": "Patiente américaine."},
-    {"name": "Abdelaziz Ben Nacef", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Mary Anderson", "category": "Personnage nominatif", "description": "Proche fictive d'un ancien patient."},
-    {"name": "Malek Lajnef", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Dr Janet Good", "category": "Personnage nominatif", "description": "Médecin."},
-    {"name": "Selima Khenissi", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Dr Michael Baden", "category": "Personnage nominatif", "description": "Médecin légiste américain / Expert."},
-    {"name": "Ismail Ben Cheikh", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Thomas Miller", "category": "Personnage nominatif", "description": "Frère d'un patient décédé."},
-    {"name": "Ali Daoud", "trial": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)", "role": "Dr Jacob Appel", "category": "Personnage nominatif", "description": "Médecin, avocat et spécialiste de bioéthique."}
+
+# ==============================================================================
+# PALETTES VISUELLES PAR PROCÈS
+# ==============================================================================
+PROCES_STYLES = {
+    "Procès 1 – L'affaire des viols de Mazan (S1C1)": {
+        "accent": "#9F1239",
+        "bg_soft": "#FFF1F2",
+        "badge_bg": "#FFE4E6",
+        "icon": "⚖️",
+    },
+    "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)": {
+        "accent": "#1E3A8A",
+        "bg_soft": "#EFF6FF",
+        "badge_bg": "#DBEAFE",
+        "icon": "🏛️",
+    },
+    "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)": {
+        "accent": "#065F46",
+        "bg_soft": "#ECFDF5",
+        "badge_bg": "#D1FAE5",
+        "icon": "🦅",
+    },
+    "Procès 4 – L'affaire Nico Charcory (S1C4)": {
+        "accent": "#9A3412",
+        "bg_soft": "#FFF7ED",
+        "badge_bg": "#FFEDD5",
+        "icon": "📜",
+    },
+    "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)": {
+        "accent": "#5B21B6",
+        "bg_soft": "#F5F3FF",
+        "badge_bg": "#EDE9FE",
+        "icon": "🩺",
+    },
+}
+
+
+# ==============================================================================
+# BASE OFFICIELLE DES ATTRIBUTIONS — PMFSUITS 1.0 (77 PLACES / 5 PROCÈS)
+# ==============================================================================
+ASSIGNMENTS_DB = [
+    # --- PROCÈS 1 : L'affaire des viols de Mazan (S1C1) ---
+    {
+        "eleve": "Alyssa Aicha Farah",
+        "aliases": ["Farah Alyssa", "Alyssa Farah", "Aicha Farah"],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Magistrat du siège — Co-préside l'audience, veille au bon déroulement des débats et délibère sur le verdict.",
+    },
+    {
+        "eleve": "Ilef Cherif",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Magistrat du siège — Co-préside l'audience, interroge les parties et participe au délibéré.",
+    },
+    {
+        "eleve": "Arij Rdissi",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Magistrat du siège — Co-préside l'audience, veille à l'équité des débats et statue avec la cour.",
+    },
+    {
+        "eleve": "Yasmine Ben Ali",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Greffier",
+        "categorie": "Rôle institutionnel",
+        "description": "Authentifie les actes de la procédure, consigne le déroulement des débats et assiste la cour.",
+    },
+    {
+        "eleve": "Camillia Kanzari",
+        "aliases": ["Camilia Kanzari"],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Ministère public — Représente la société, soutient l'accusation et prononce le réquisitoire.",
+    },
+    {
+        "eleve": "Eya Allouch",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Ministère public — Représente la société, interroge l'accusé et les témoins, et requiert la peine.",
+    },
+    {
+        "eleve": "Yasmine Oudi",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure la défense de l'accusé, veille au respect des droits de la défense et prononce la plaidoirie.",
+    },
+    {
+        "eleve": "Mehdi Cherif",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure la défense de l'accusé, contre-interroge les témoins et plaide devant la cour.",
+    },
+    {
+        "eleve": "Khadija Ben Haj Yahia",
+        "aliases": ["Khadija Ben Hadj Yahia"],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Dominik Pelicourt",
+        "categorie": "Personnage nominatif • Accusé principal",
+        "description": "Accusé principal au cœur du dossier S1C1.",
+    },
+    {
+        "eleve": "Sarra Sassi",
+        "aliases": ["Sara Sassi"],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Giselda Pelicourt",
+        "categorie": "Personnage nominatif • Victime",
+        "description": "Victime et partie civile principale dans l'affaire.",
+    },
+    {
+        "eleve": "Nour Jedidi",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Carol-Ann Darianov",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Fille du couple Pelicourt — Témoigne sur les répercussions familiales et l'affaire.",
+    },
+    {
+        "eleve": "Dina Mzoughi",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Davy Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Fils du couple Pelicourt — Témoigne à la barre.",
+    },
+    {
+        "eleve": "Jude Bouasker",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Florio Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Fils du couple Pelicourt — Témoigne à la barre.",
+    },
+    {
+        "eleve": "Celia Menaa",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Joëllian Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Frère de Dominik Pelicourt — Témoigne sur le passé et la personnalité de l'accusé.",
+    },
+    {
+        "eleve": "Rimes Nahlaoui",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Ginetta Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Demi-sœur de l'accusé principal — Témoigne à l'audience.",
+    },
+    {
+        "eleve": "Alya Hadj Ali",
+        "aliases": ["Alya Haj Ali"],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Alyss Lefévrel",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Ancienne collègue de l'accusé — Apporte son témoignage sur son comportement professionnel.",
+    },
+
+    # --- PROCÈS 2 : L'affaire Sacco et Vanzetti (S1C2) ---
+    {
+        "eleve": "Lara Ben Ezzeddine",
+        "aliases": ["Lara"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Préside l'audience, dirige les débats et veille au respect de la procédure.",
+    },
+    {
+        "eleve": "Mayara Hamaoui",
+        "aliases": [],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Greffier",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure le suivi de la procédure et l'enregistrement officiel de l'audience.",
+    },
+    {
+        "eleve": "Sarra Bouraoui",
+        "aliases": ["Sara Bouraoui"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Représente l'État et soutient l'accusation contre Nicola Sacco et Bartolomeo Vanzetti.",
+    },
+    {
+        "eleve": "Fares Fitouri",
+        "aliases": [],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Représente l'État, mène l'accusation et prononce le réquisitoire.",
+    },
+    {
+        "eleve": "Maya Aissa",
+        "aliases": [],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Défend les accusés Sacco et Vanzetti et conteste les preuves à charge.",
+    },
+    {
+        "eleve": "Selima Bouchoucha",
+        "aliases": ["Salima Bouchoucha"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Défend les accusés, interroge les témoins et plaide l'acquittement.",
+    },
+    {
+        "eleve": "Elyes Torjemane",
+        "aliases": ["Elias Torjemane"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Nicola Sacco",
+        "categorie": "Personnage nominatif • Accusé",
+        "description": "Accusé — Cordonnier italien et militant anarchiste.",
+    },
+    {
+        "eleve": "Abdeljaoued Tesnime",
+        "aliases": ["Tesnime Abdeljaoued"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Bartolomeo Vanzetti",
+        "categorie": "Personnage nominatif • Accusé",
+        "description": "Accusé — Marchand de poisson italien et militant anarchiste.",
+    },
+    {
+        "eleve": "Moncef Taoufik Mzabi",
+        "aliases": ["Moncef Mzabi", "Taoufik Mzabi"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Lewis Wade",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Employé de l'usine — Témoin oculaire appelé à la barre.",
+    },
+    {
+        "eleve": "Lydia Meddeb",
+        "aliases": [],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Capitaine William Proctor",
+        "categorie": "Personnage nominatif • Témoin / Officier",
+        "description": "Officier de police — Témoigne sur l'enquête et les constatations.",
+    },
+    {
+        "eleve": "Sarra Ben Jalel",
+        "aliases": ["Sara Ben Jalel"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Shelley Neal",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Commerçant — Témoin des faits survenus le jour du braquage.",
+    },
+    {
+        "eleve": "Mariem Baya Jeddi",
+        "aliases": ["Mariem Jeddi", "Baya Jeddi"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Giuseppe Andrower",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Employé du consulat d'Italie à Boston — Témoigne en faveur de l'alibi de Sacco.",
+    },
+    {
+        "eleve": "Fares Ghali",
+        "aliases": [],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Placido Cappelletti",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Client — Témoin cité lors de l'audience.",
+    },
+    {
+        "eleve": "Ines Ammar",
+        "aliases": [],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Celestino Madeiros",
+        "categorie": "Personnage nominatif • Criminel / Témoin",
+        "description": "Criminel / Témoin dont les aveux rebattent les cartes de l'affaire.",
+    },
+    {
+        "eleve": "Ines Boussaidi",
+        "aliases": [],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "James Hamilton",
+        "categorie": "Personnage nominatif • Expert",
+        "description": "Expert en balistique — Analyse les douilles et l'arme attribuée à Sacco.",
+    },
+
+    # --- PROCÈS 3 : L'affaire Napoléon Bonaparte (S1C3) ---
+    {
+        "eleve": "Chahd Soussi",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Préside la Haute Cour et dirige les débats historiques et juridiques.",
+    },
+    {
+        "eleve": "Sarra Hamida",
+        "aliases": ["Sara Hamida"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Siège à la Haute Cour, interroge l'accusé et les témoins, et délibère.",
+    },
+    {
+        "eleve": "Selima Mokrani",
+        "aliases": ["Salima Mokrani"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Siège à la Haute Cour et statue sur la responsabilité de l'Empereur.",
+    },
+    {
+        "eleve": "Baya Haj Ali",
+        "aliases": ["Baya Hadj Ali"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Greffier",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure la rédaction des actes et le suivi formel de la Haute Cour.",
+    },
+    {
+        "eleve": "Sohane Wawrzynowski",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Soutient l'accusation d'État contre Napoléon Bonaparte.",
+    },
+    {
+        "eleve": "Lynda Mlaouhia",
+        "aliases": ["Linda Mlaouhia"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Soutient l'accusation d'État et prononce le réquisitoire.",
+    },
+    {
+        "eleve": "Myriam Abbes",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure la défense de l'Empereur devant la Haute Cour.",
+    },
+    {
+        "eleve": "Yasmine Rahmouni",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure la défense de Napoléon Bonaparte et plaide son héritage.",
+    },
+    {
+        "eleve": "Mehdi Zenkri",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Napoléon Bonaparte",
+        "categorie": "Personnage nominatif • Accusé",
+        "description": "Accusé — Ancien Empereur des Français.",
+    },
+    {
+        "eleve": "Eya Haj Salem",
+        "aliases": ["Eya Hadj Salem"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Madame de Staël",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Écrivaine et intellectuelle — Critique majeure du régime impérial.",
+    },
+    {
+        "eleve": "Yasmine Ben Rhouma",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Lazare Carnot",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Homme politique et ancien ministre de la Guerre.",
+    },
+    {
+        "eleve": "Inès Stella Daly",
+        "aliases": ["Ines Daly", "Stella Daly"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Benjamin Constant",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Homme politique et intellectuel libéral.",
+    },
+    {
+        "eleve": "Adam Kazdaghli",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Jean-Jacques-Régis de Cambacérès",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Ancien deuxième consul et archichancelier de l'Empire.",
+    },
+    {
+        "eleve": "Ahmed Kharrat",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Charles-Maurice de Talleyrand",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Diplomate et ancien ministre des Affaires étrangères.",
+    },
+    {
+        "eleve": "Youssef Yaiche",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Pierre Daru",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Homme d'État et administrateur de l'Empire.",
+    },
+    {
+        "eleve": "Yasmine Mahjoub",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Philippe-Paul de Ségur",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Général et historien militaire des campagnes napoléoniennes.",
+    },
+
+    # --- PROCÈS 4 : L'affaire Nico Charcory (S1C4) ---
+    {
+        "eleve": "Yasmine Fekih",
+        "aliases": ["Yasmine Feki"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Préside le tribunal correctionnel et dirige l'instruction à l'audience.",
+    },
+    {
+        "eleve": "Lyne Naouali",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Assesseur au tribunal correctionnel — Interroge les prévenus et délibère.",
+    },
+    {
+        "eleve": "Sarah Zouiten",
+        "aliases": ["Sarra Zouiten"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Assesseur au tribunal correctionnel — Participe aux débats et au jugement.",
+    },
+    {
+        "eleve": "Kenza Smat",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Greffier",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure le suivi d'audience et la tenue du plumitif.",
+    },
+    {
+        "eleve": "Linda Habassi",
+        "aliases": ["Lynda Habassi"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Représente le PNF / Ministère public et soutient l'accusation.",
+    },
+    {
+        "eleve": "Mahdi Hazgui",
+        "aliases": ["Mehdi Hazgui"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Représente le PNF / Ministère public et prononce le réquisitoire.",
+    },
+    {
+        "eleve": "Zeineb Ben Tanfous",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Défend les prévenus et plaide la relaxe devant le tribunal.",
+    },
+    {
+        "eleve": "Adam Bibi",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Défend les prévenus et conteste les charges financières.",
+    },
+    {
+        "eleve": "Adam Kazdaghli",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Nico Charcory",
+        "categorie": "Personnage nominatif • Accusé",
+        "description": "Accusé — Ex-président de la République française.",
+    },
+    {
+        "eleve": "Adam Feki",
+        "aliases": ["Adam Fekih"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Entropic Géant",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Ancien bras droit de Nico Charcory.",
+    },
+    {
+        "eleve": "Sofia Zouari",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Fabrice Mangefeu",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Ancien ministre cité dans l'affaire.",
+    },
+    {
+        "eleve": "Sarra Behia Khedher",
+        "aliases": ["Behiasarra Khedher", "Behia Khedher", "Sarra Khedher"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Zakaria Takis",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Messager — Intermédiaire clé au cœur du dossier.",
+    },
+    {
+        "eleve": "Emna Chargui",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Celia Cigar-Albinos",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Ex-épouse de Charcory.",
+    },
+    {
+        "eleve": "Sarra Chaouach",
+        "aliases": ["Sara Chaouach"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Cari Burgundi",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Épouse de Charcory.",
+    },
+    {
+        "eleve": "Meriem Chargui",
+        "aliases": ["Mariem Chargui"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Abdelaziz Snoussi",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Ancien bras droit de Kadhafi et chef des services secrets.",
+    },
+    {
+        "eleve": "Selim Dargouth",
+        "aliases": ["Selim Darghouth"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Laif Quebecfi",
+        "categorie": "Personnage nominatif • Témoin",
+        "description": "Fils cadet de Mouammar Kadhafi.",
+    },
+    {
+        "eleve": "Hamza Maalej",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Paolo Morine",
+        "categorie": "Personnage nominatif • Enquêteur / Témoin",
+        "description": "Commandant de l'Office central (OCLCIFF).",
+    },
+
+    # --- PROCÈS 5 : L'affaire du Dr Jack Kevorkian (S1C5) ---
+    {
+        "eleve": "Yassine Albouchi",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Juge",
+        "categorie": "Rôle institutionnel",
+        "description": "Préside la cour, dirige les débats sur les enjeux juridiques et éthiques, et rend le verdict.",
+    },
+    {
+        "eleve": "Youssef Sellami",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Greffier",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure l'enregistrement des débats et la régularité de l'audience.",
+    },
+    {
+        "eleve": "Skander Fatnassi",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Représente l'État et soutient l'accusation.",
+    },
+    {
+        "eleve": "Khalil Khelifi",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Procureur",
+        "categorie": "Rôle institutionnel",
+        "description": "Représente l'État et prononce le réquisitoire.",
+    },
+    {
+        "eleve": "Yassine Ben Ammar",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure la défense du Dr Jack Kevorkian.",
+    },
+    {
+        "eleve": "Idriss Zaafouri",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Avocat de la Défense",
+        "categorie": "Rôle institutionnel",
+        "description": "Assure la défense du médecin et plaide la liberté et la dignité des patients.",
+    },
+    {
+        "eleve": "Fares Bettaieb",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Jack Kevorkian",
+        "categorie": "Personnage nominatif • Accusé",
+        "description": "Accusé — Médecin et pathologiste américain.",
+    },
+    {
+        "eleve": "Farah Borgi",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Janet Adkins",
+        "categorie": "Personnage nominatif • Patiente",
+        "description": "Patiente américaine au centre du dossier médical et éthique.",
+    },
+    {
+        "eleve": "Abdelaziz Ben Nacef",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Mary Anderson",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Proche fictive d'un ancien patient — Témoigne à l'audience.",
+    },
+    {
+        "eleve": "Malek Lajnef",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Dr Janet Good",
+        "categorie": "Personnage nominatif • Médecin / Témoin",
+        "description": "Médecin — Apporte son éclairage médical et humain.",
+    },
+    {
+        "eleve": "Selima Khenissi",
+        "aliases": ["Salima Khenissi"],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Dr Michael Baden",
+        "categorie": "Personnage nominatif • Expert",
+        "description": "Médecin légiste américain / Expert — Présente les constatations médico-légales.",
+    },
+    {
+        "eleve": "Ismail Ben Cheikh",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Thomas Miller",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "description": "Frère d'un patient décédé — Témoigne devant la cour.",
+    },
+    {
+        "eleve": "Ali Daoud",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Dr Jacob Appel",
+        "categorie": "Personnage nominatif • Expert",
+        "description": "Médecin, avocat et spécialiste de bioéthique.",
+    },
 ]
 
 
-def normalize_text(text: str) -> str:
-    cleaned = unicodedata.normalize("NFD", text)
-    without_accents = "".join(ch for ch in cleaned if unicodedata.category(ch) != "Mn")
-    return " ".join(without_accents.lower().split())
+def find_assignments(query: str) -> list[dict]:
+    norm_query = normalize_token(query)
+    if not norm_query or len(norm_query) < 2:
+        return []
+
+    matches = []
+    for entry in ASSIGNMENTS_DB:
+        candidate_names = [entry["eleve"]] + entry.get("aliases", [])
+        all_variants = set()
+        for cname in candidate_names:
+            all_variants.update(build_name_variants(cname))
+
+        if norm_query in all_variants:
+            matches.append(entry)
+
+    return matches
 
 
-if "selected_participant" not in st.session_state:
-    st.session_state.selected_participant = None
-
-
-# En-tête
+# ==============================================================================
+# INTERFACE UTILISATEUR — PORTAIL D'ATTRIBUTION PMFSUITS 1.0
+# ==============================================================================
 st.markdown(
     """
-    <div style="text-align: center; margin-bottom: 28px;">
-        <div class="gold-label">Le Barreau — Lycée Pierre Mendès France</div>
-        <h1 style="font-size: 2.3rem; margin-bottom: 6px;">Profils des Participants</h1>
-        <p style="color: #A89F96; font-size: 0.95rem;">
-            Accès direct par prénom et nom — Simulations Judiciaires (77 places)
+    <div class="hero-suits">
+        <span class="gold-badge">Le Barreau PMF • Édition Officielle</span>
+        <h1>PMFSUITS 1.0</h1>
+        <p style="margin: 6px 0 0 0; font-size: 1rem; color: #F1F5F9;">
+            Portail confidentiel de consultation des rôles et des procès assignés
         </p>
     </div>
     """,
-    unsafe_allow_html=True
+    unsafe_allow_html=True,
 )
 
-if st.session_state.selected_participant is None:
-    st.markdown('<div class="luxury-card">', unsafe_allow_html=True)
-    with st.form("participant_login_form"):
-        st.markdown("### Connexion Participant")
-        st.write("Saisissez simplement votre **prénom et nom** pour consulter votre affectation.")
-        full_name = st.text_input("Prénom et Nom", placeholder="Ex: Yasmine Ben Ali")
-        submitted = st.form_submit_button("Voir mon profil")
+st.markdown('<div class="search-panel">', unsafe_allow_html=True)
+st.markdown("### 🔎 Consulter ma convocation")
+st.write(
+    "Renseigne ton **Prénom et ton Nom** (ou ton **Nom et ton Prénom**) pour afficher "
+    "ton procès, ton rôle et ta mission."
+)
 
-        if submitted:
-            query = normalize_text(full_name)
-            matches = [p for p in ROLES_DB if normalize_text(p["name"]) == query]
+with st.form("lookup_form", clear_on_submit=False):
+    user_input = st.text_input(
+        "Nom et Prénom :",
+        placeholder="Ex : Mayara Hamaoui ou Hamaoui Mayara",
+        label_visibility="collapsed",
+    )
+    submitted = st.form_submit_button("Découvrir mon rôle", use_container_width=True)
 
-            if len(matches) == 1:
-                st.session_state.selected_participant = matches[0]
-                st.rerun()
-            elif len(matches) > 1:
-                st.session_state.selected_participant = matches
-                st.rerun()
-            else:
-                st.error("Aucun participant trouvé avec ce nom. Vérifiez l'orthographe ou écrivez à lebarreau@ert.tn.")
-    st.markdown('</div>', unsafe_allow_html=True)
+st.markdown("</div>", unsafe_allow_html=True)
 
-else:
-    data = st.session_state.selected_participant
-    entries = data if isinstance(data, list) else [data]
+if submitted:
+    if not user_input.strip():
+        st.warning("Veuillez saisir votre nom et votre prénom avant de valider.")
+    else:
+        results = find_assignments(user_input)
+        if not results:
+            st.error(
+                "Aucun rôle trouvé pour cette saisie. Vérifie l'orthographe de ton "
+                "prénom et de ton nom (ex. : Prénom Nom ou Nom Prénom) ou rapproche-toi "
+                "du bureau du Barreau PMF."
+            )
+        else:
+            if len(results) > 1:
+                st.info(
+                    f"✨ Félicitations **{results[0]['eleve']}**, tu es mobilisé(e) sur "
+                    f"**{len(results)} procès** !"
+                )
 
-    for entry in entries:
-        st.markdown(
-            f"""
-            <div class="luxury-card">
-                <div class="gold-label">Participant accepté</div>
-                <h2 style="font-size: 1.75rem; margin-bottom: 18px;">{entry['name']}</h2>
-                <div class="gold-label">Procès assigné</div>
-                <div class="role-value" style="margin-bottom: 16px;">{entry['trial']}</div>
-                <div class="gold-label">Rôle / Personnage</div>
-                <div class="role-value" style="color: #E6D5C3; margin-bottom: 16px;">{entry['role']}</div>
-                <div class="gold-label">Catégorie & Description</div>
-                <div style="color: #CFC6BD; font-size: 0.98rem;">
-                    <strong>{entry['category']}</strong> — {entry['description']}
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+            for item in results:
+                style = PROCES_STYLES.get(
+                    item["proces"],
+                    {
+                        "accent": "#1E3A8A",
+                        "bg_soft": "#EFF6FF",
+                        "badge_bg": "#DBEAFE",
+                        "icon": "⚖️",
+                    },
+                )
+                st.markdown(
+                    f"""
+                    <div class="role-card" style="border-top: 6px solid {style['accent']}; background: linear-gradient(180deg, {style['bg_soft']} 0%, #FFFFFF 38%);">
+                        <span class="cat-pill" style="background-color: {style['badge_bg']}; color: {style['accent']};">
+                            {style['icon']} {item['categorie']}
+                        </span>
+                        <div style="font-size: 0.92rem; font-weight: 600; color: #475569; margin-bottom: 2px;">
+                            Participant(e) : <strong style="color: #0F172A;">{item['eleve']}</strong>
+                        </div>
+                        <h2 style="color: {style['accent']} !important; margin: 6px 0 8px 0; font-size: 1.75rem;">
+                            {item['role']}
+                        </h2>
+                        <div style="font-size: 1.02rem; font-weight: 700; color: #1E293B; margin-bottom: 8px;">
+                            📁 {item['proces']}
+                        </div>
+                        <div class="info-strip" style="border-left-color: {style['accent']};">
+                            <strong>Mission & Positionnement :</strong><br/>
+                            {item['description']}
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
-    if st.button("← Rechercher un autre participant"):
-        st.session_state.selected_participant = None
-        st.rerun()
-
-# Pied de page avec contact officiel
 st.markdown(
     """
-    <div style="text-align: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid #2C2420; color: #A89F96; font-size: 0.85rem;">
-        Une question ou une correction sur votre affectation ? Contactez :
-        <a href="mailto:lebarreau@ert.tn" style="color: #D4AF37; text-decoration: none;">lebarreau@ert.tn</a>
+    <div class="footer-barreau">
+        <strong>Le Barreau PMF</strong> — Lycée Pierre Mendès France • Consultation individuelle & confidentielle
     </div>
     """,
-    unsafe_allow_html=True
+    unsafe_allow_html=True,
 )
