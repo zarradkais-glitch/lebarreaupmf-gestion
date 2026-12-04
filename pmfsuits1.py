@@ -1,3 +1,4 @@
+from collections import Counter
 import re
 import unicodedata
 import streamlit as st
@@ -13,115 +14,137 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# DESIGN COLORÉ, LUMINEUX & ÉLÉGANT (LE BARREAU PMF)
+# CSS RENFORCÉ (OVERRIDE COMPLET DU THÈME STREAMLIT)
 # ==============================================================================
 st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-    .stApp {
-        background: radial-gradient(circle at top left, #FFFDF7 0%, #F4EFE6 48%, #EBF0F7 100%);
-        color: #162033;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+    html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background: linear-gradient(135deg, #FFF8EB 0%, #FDE8E8 35%, #E0E7FF 70%, #DCFCE7 100%) !important;
+        color: #0F172A !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent !important;
+    }
+
+    [data-testid="block-container"] {
+        padding-top: 2rem !important;
+        padding-bottom: 2.5rem !important;
     }
 
     h1, h2, h3 {
         font-family: 'Cinzel', serif !important;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.03em !important;
     }
 
     .hero-suits {
-        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 52%, #7C2D12 100%);
-        border: 2px solid #D4AF37;
-        border-radius: 20px;
-        padding: 28px 26px;
-        text-align: center;
-        color: #FFFFFF;
-        margin-bottom: 22px;
-        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+        background: linear-gradient(125deg, #1E1B4B 0%, #1D4ED8 45%, #BE123C 82%, #D97706 100%) !important;
+        border: 2.5px solid #FBBF24 !important;
+        border-radius: 22px !important;
+        padding: 30px 26px !important;
+        text-align: center !important;
+        color: #FFFFFF !important;
+        margin-bottom: 22px !important;
+        box-shadow: 0 16px 36px rgba(30, 27, 75, 0.25) !important;
     }
 
     .hero-suits h1 {
         color: #FFFFFF !important;
-        font-size: 2.15rem;
-        margin: 8px 0 6px 0;
+        font-size: 2.35rem !important;
+        margin: 10px 0 6px 0 !important;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     .gold-badge {
         display: inline-block;
-        background: rgba(212, 175, 55, 0.22);
-        color: #FDE68A;
-        border: 1px solid #D4AF37;
+        background: rgba(251, 191, 36, 0.25);
+        color: #FEF08A;
+        border: 1.5px solid #FBBF24;
         border-radius: 999px;
-        padding: 4px 14px;
-        font-size: 0.76rem;
+        padding: 5px 16px;
+        font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
     }
 
-    .search-panel {
-        background: #FFFFFF;
-        border: 1.5px solid #E2D9C8;
-        border-radius: 16px;
-        padding: 22px 24px;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-        margin-bottom: 18px;
+    [data-testid="stForm"] {
+        background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%) !important;
+        border: 2px solid #F59E0B !important;
+        border-radius: 18px !important;
+        padding: 22px 24px !important;
+        box-shadow: 0 10px 26px rgba(217, 119, 6, 0.12) !important;
+        margin-bottom: 18px !important;
+    }
+
+    div[data-baseweb="input"] > div {
+        background-color: #FFFFFF !important;
+        border: 2px solid #93C5FD !important;
+        border-radius: 12px !important;
+        color: #0F172A !important;
+    }
+
+    div[data-baseweb="input"] input {
+        color: #0F172A !important;
+        font-weight: 600 !important;
     }
 
     .role-card {
-        background: #FFFFFF;
-        border-radius: 18px;
-        padding: 24px 26px;
-        margin-top: 14px;
-        margin-bottom: 16px;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
-        border: 1.5px solid #E5E7EB;
+        border-radius: 20px !important;
+        padding: 24px 26px !important;
+        margin-top: 14px !important;
+        margin-bottom: 18px !important;
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.13) !important;
     }
 
     .cat-pill {
         display: inline-block;
-        padding: 5px 13px;
+        padding: 6px 14px;
         border-radius: 999px;
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         margin-bottom: 10px;
     }
 
     .info-strip {
-        background: #F8FAFC;
+        background: rgba(255, 255, 255, 0.88);
         border-radius: 12px;
         padding: 14px 16px;
         margin-top: 12px;
-        border-left: 4px solid #1E3A8A;
+        color: #1E293B;
     }
 
-    .stButton > button {
-        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #9A3412 100%) !important;
+    [data-testid="stFormSubmitButton"] > button {
+        background: linear-gradient(135deg, #1D4ED8 0%, #BE123C 55%, #D97706 100%) !important;
         color: #FFFFFF !important;
-        border: 1px solid #D4AF37 !important;
+        border: 1.5px solid #FDE68A !important;
         border-radius: 12px !important;
-        font-weight: 700 !important;
-        padding: 10px 20px !important;
-        font-size: 1rem !important;
-        transition: transform 0.15s ease;
+        font-weight: 800 !important;
+        padding: 11px 22px !important;
+        font-size: 1.02rem !important;
+        letter-spacing: 0.03em !important;
     }
 
-    .stButton > button:hover {
+    [data-testid="stFormSubmitButton"] > button:hover {
+        opacity: 0.93 !important;
         transform: translateY(-1px);
-        opacity: 0.95 !important;
     }
 
     .footer-barreau {
         text-align: center;
-        font-size: 0.82rem;
-        color: #475569;
+        font-size: 0.84rem;
+        color: #1E293B;
         margin-top: 28px;
-        padding-top: 14px;
-        border-top: 1px solid #CBD5E1;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 12px;
+        border: 1px solid #CBD5E1;
     }
     </style>
     """,
@@ -130,75 +153,71 @@ st.markdown(
 
 
 # ==============================================================================
-# NORMALISATION TOLÉRANTE (ACCENTS, H MUETS, DOUBLES CONSONNES, ORDRE NOM/PRÉNOM)
+# NORMALISATION & RECHERCHE INDÉPENDANTE DE L'ORDRE DES MOTS
 # ==============================================================================
-def normalize_token(text: str) -> str:
+def normalize_words(text: str) -> Counter:
     cleaned = unicodedata.normalize("NFD", str(text))
     without_accents = "".join(
         ch for ch in cleaned if unicodedata.category(ch) != "Mn"
     )
-    lowered = " ".join(without_accents.lower().strip().split())
-    # Tolère les variantes orthographiques fréquentes (h muets, lettres doublées, k/q, y/i)
-    no_h = lowered.replace("h", "")
+    # Remplace tirets, apostrophes et ponctuations par des espaces
+    alpha_only = re.sub(r"[^a-zA-Z0-9\s]", " ", without_accents.lower())
+    # Supprime les 'h' muets et réduit les consonnes doubles (ex: darghouth -> dargout, fekih -> feki)
+    no_h = alpha_only.replace("h", "")
     reduced = re.sub(r"([bcdfgjklmnpqrstvwxz])\1+", r"\1", no_h)
-    return reduced
-
-
-def build_name_variants(full_name: str) -> set[str]:
-    norm = normalize_token(full_name)
-    parts = norm.split()
-    variants = {norm}
-    if len(parts) >= 2:
-        # Prénom + Nom et Nom + Prénom
-        variants.add(f"{parts[0]} {' '.join(parts[1:])}")
-        variants.add(f"{' '.join(parts[1:])} {parts[0]}")
-        # Inversion complète des mots
-        variants.add(" ".join(reversed(parts)))
-        # Premier prénom + dernier nom
-        variants.add(f"{parts[0]} {parts[-1]}")
-        variants.add(f"{parts[-1]} {parts[0]}")
-    return variants
+    words = [w for w in reduced.split() if w]
+    return Counter(words)
 
 
 # ==============================================================================
-# PALETTES VISUELLES PAR PROCÈS
+# PALETTES VIVES PAR PROCÈS
 # ==============================================================================
 PROCES_STYLES = {
     "Procès 1 – L'affaire des viols de Mazan (S1C1)": {
-        "accent": "#9F1239",
-        "bg_soft": "#FFF1F2",
-        "badge_bg": "#FFE4E6",
+        "accent": "#BE123C",
+        "card_bg": "linear-gradient(135deg, #FFE4E6 0%, #FFF1F2 50%, #FFFFFF 100%)",
+        "border": "#FB7185",
+        "badge_bg": "#BE123C",
+        "badge_text": "#FFFFFF",
         "icon": "⚖️",
     },
     "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)": {
-        "accent": "#1E3A8A",
-        "bg_soft": "#EFF6FF",
-        "badge_bg": "#DBEAFE",
+        "accent": "#1D4ED8",
+        "card_bg": "linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 50%, #FFFFFF 100%)",
+        "border": "#60A5FA",
+        "badge_bg": "#1D4ED8",
+        "badge_text": "#FFFFFF",
         "icon": "🏛️",
     },
     "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)": {
-        "accent": "#065F46",
-        "bg_soft": "#ECFDF5",
-        "badge_bg": "#D1FAE5",
+        "accent": "#047857",
+        "card_bg": "linear-gradient(135deg, #D1FAE5 0%, #ECFDF5 50%, #FFFFFF 100%)",
+        "border": "#34D399",
+        "badge_bg": "#047857",
+        "badge_text": "#FFFFFF",
         "icon": "🦅",
     },
     "Procès 4 – L'affaire Nico Charcory (S1C4)": {
-        "accent": "#9A3412",
-        "bg_soft": "#FFF7ED",
-        "badge_bg": "#FFEDD5",
+        "accent": "#C2410C",
+        "card_bg": "linear-gradient(135deg, #FFEDD5 0%, #FFF7ED 50%, #FFFFFF 100%)",
+        "border": "#FB923C",
+        "badge_bg": "#C2410C",
+        "badge_text": "#FFFFFF",
         "icon": "📜",
     },
     "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)": {
-        "accent": "#5B21B6",
-        "bg_soft": "#F5F3FF",
-        "badge_bg": "#EDE9FE",
+        "accent": "#6D28D9",
+        "card_bg": "linear-gradient(135deg, #EDE9FE 0%, #F5F3FF 50%, #FFFFFF 100%)",
+        "border": "#A78BFA",
+        "badge_bg": "#6D28D9",
+        "badge_text": "#FFFFFF",
         "icon": "🩺",
     },
 }
 
 
 # ==============================================================================
-# BASE OFFICIELLE DES ATTRIBUTIONS — PMFSUITS 1.0 (77 PLACES / 5 PROCÈS)
+# BASE OFFICIELLE DES ATTRIBUTIONS — PMFSUITS 1.0 (5 PROCÈS)
 # ==============================================================================
 ASSIGNMENTS_DB = [
     # --- PROCÈS 1 : L'affaire des viols de Mazan (S1C1) ---
@@ -830,19 +849,17 @@ ASSIGNMENTS_DB = [
 
 
 def find_assignments(query: str) -> list[dict]:
-    norm_query = normalize_token(query)
-    if not norm_query or len(norm_query) < 2:
+    query_words = normalize_words(query)
+    if not query_words or sum(query_words.values()) < 1:
         return []
 
     matches = []
     for entry in ASSIGNMENTS_DB:
         candidate_names = [entry["eleve"]] + entry.get("aliases", [])
-        all_variants = set()
         for cname in candidate_names:
-            all_variants.update(build_name_variants(cname))
-
-        if norm_query in all_variants:
-            matches.append(entry)
+            if normalize_words(cname) == query_words:
+                matches.append(entry)
+                break
 
     return matches
 
@@ -855,7 +872,7 @@ st.markdown(
     <div class="hero-suits">
         <span class="gold-badge">Le Barreau PMF • Édition Officielle</span>
         <h1>PMFSUITS 1.0</h1>
-        <p style="margin: 6px 0 0 0; font-size: 1rem; color: #F1F5F9;">
+        <p style="margin: 6px 0 0 0; font-size: 1.02rem; color: #FEF3C7; font-weight: 500;">
             Portail confidentiel de consultation des rôles et des procès assignés
         </p>
     </div>
@@ -863,22 +880,18 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="search-panel">', unsafe_allow_html=True)
-st.markdown("### 🔎 Consulter ma convocation")
-st.write(
-    "Renseigne ton **Prénom et ton Nom** (ou ton **Nom et ton Prénom**) pour afficher "
-    "ton procès, ton rôle et ta mission."
-)
-
 with st.form("lookup_form", clear_on_submit=False):
+    st.markdown("### 🔎 Consulter ma convocation")
+    st.write(
+        "Entre ton **Prénom et ton Nom** ou ton **Nom et ton Prénom** dans n'importe "
+        "quel ordre pour découvrir ton procès et ton rôle."
+    )
     user_input = st.text_input(
         "Nom et Prénom :",
-        placeholder="Ex : Mayara Hamaoui ou Hamaoui Mayara",
+        placeholder="Ex : Mayara Hamaoui • Hamaoui Mayara • Ben Haj Yahia Khadija",
         label_visibility="collapsed",
     )
     submitted = st.form_submit_button("Découvrir mon rôle", use_container_width=True)
-
-st.markdown("</div>", unsafe_allow_html=True)
 
 if submitted:
     if not user_input.strip():
@@ -888,8 +901,8 @@ if submitted:
         if not results:
             st.error(
                 "Aucun rôle trouvé pour cette saisie. Vérifie l'orthographe de ton "
-                "prénom et de ton nom (ex. : Prénom Nom ou Nom Prénom) ou rapproche-toi "
-                "du bureau du Barreau PMF."
+                "prénom et de ton nom (dans n'importe quel ordre) ou rapproche-toi du "
+                "bureau du Barreau PMF."
             )
         else:
             if len(results) > 1:
@@ -902,28 +915,30 @@ if submitted:
                 style = PROCES_STYLES.get(
                     item["proces"],
                     {
-                        "accent": "#1E3A8A",
-                        "bg_soft": "#EFF6FF",
-                        "badge_bg": "#DBEAFE",
+                        "accent": "#1D4ED8",
+                        "card_bg": "linear-gradient(135deg, #DBEAFE 0%, #FFFFFF 100%)",
+                        "border": "#60A5FA",
+                        "badge_bg": "#1D4ED8",
+                        "badge_text": "#FFFFFF",
                         "icon": "⚖️",
                     },
                 )
                 st.markdown(
                     f"""
-                    <div class="role-card" style="border-top: 6px solid {style['accent']}; background: linear-gradient(180deg, {style['bg_soft']} 0%, #FFFFFF 38%);">
-                        <span class="cat-pill" style="background-color: {style['badge_bg']}; color: {style['accent']};">
+                    <div class="role-card" style="background: {style['card_bg']}; border: 2px solid {style['border']}; border-top: 7px solid {style['accent']};">
+                        <span class="cat-pill" style="background-color: {style['badge_bg']}; color: {style['badge_text']};">
                             {style['icon']} {item['categorie']}
                         </span>
-                        <div style="font-size: 0.92rem; font-weight: 600; color: #475569; margin-bottom: 2px;">
+                        <div style="font-size: 0.94rem; font-weight: 600; color: #334155; margin-bottom: 4px;">
                             Participant(e) : <strong style="color: #0F172A;">{item['eleve']}</strong>
                         </div>
-                        <h2 style="color: {style['accent']} !important; margin: 6px 0 8px 0; font-size: 1.75rem;">
+                        <h2 style="color: {style['accent']} !important; margin: 6px 0 8px 0; font-size: 1.85rem;">
                             {item['role']}
                         </h2>
-                        <div style="font-size: 1.02rem; font-weight: 700; color: #1E293B; margin-bottom: 8px;">
+                        <div style="font-size: 1.04rem; font-weight: 700; color: #0F172A; margin-bottom: 10px;">
                             📁 {item['proces']}
                         </div>
-                        <div class="info-strip" style="border-left-color: {style['accent']};">
+                        <div class="info-strip" style="border-left: 5px solid {style['accent']};">
                             <strong>Mission & Positionnement :</strong><br/>
                             {item['description']}
                         </div>
