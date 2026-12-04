@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS RENFORCÉ (OVERRIDE COMPLET DU THÈME STREAMLIT)
+# DESIGN CLAIR, LUMINEUX ET CONTRASTÉ
 # ==============================================================================
 st.markdown(
     """
@@ -22,8 +22,8 @@ st.markdown(
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-        background: linear-gradient(135deg, #FFF8EB 0%, #FDE8E8 35%, #E0E7FF 70%, #DCFCE7 100%) !important;
-        color: #0F172A !important;
+        background: linear-gradient(160deg, #FFFDF9 0%, #F0F7FF 52%, #FDF8F3 100%) !important;
+        color: #1E293B !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
 
@@ -38,54 +38,52 @@ st.markdown(
 
     h1, h2, h3 {
         font-family: 'Cinzel', serif !important;
-        letter-spacing: 0.03em !important;
+        letter-spacing: 0.02em !important;
     }
 
-    .hero-suits {
-        background: linear-gradient(125deg, #1E1B4B 0%, #1D4ED8 45%, #BE123C 82%, #D97706 100%) !important;
-        border: 2.5px solid #FBBF24 !important;
+    .hero-clear {
+        background: linear-gradient(120deg, #E0F2FE 0%, #FEF3C7 52%, #FCE7F3 100%) !important;
+        border: 2px solid #93C5FD !important;
         border-radius: 22px !important;
-        padding: 30px 26px !important;
+        padding: 28px 24px !important;
         text-align: center !important;
-        color: #FFFFFF !important;
+        color: #0F172A !important;
         margin-bottom: 22px !important;
-        box-shadow: 0 16px 36px rgba(30, 27, 75, 0.25) !important;
+        box-shadow: 0 10px 26px rgba(30, 58, 138, 0.08) !important;
     }
 
-    .hero-suits h1 {
-        color: #FFFFFF !important;
-        font-size: 2.35rem !important;
-        margin: 10px 0 6px 0 !important;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    .hero-clear h1 {
+        color: #0F172A !important;
+        font-size: 2.3rem !important;
+        margin: 8px 0 6px 0 !important;
     }
 
-    .gold-badge {
+    .clear-tag {
         display: inline-block;
-        background: rgba(251, 191, 36, 0.25);
-        color: #FEF08A;
-        border: 1.5px solid #FBBF24;
+        background: #FFFFFF;
+        color: #1E3A8A;
+        border: 1.5px solid #60A5FA;
         border-radius: 999px;
-        padding: 5px 16px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
+        padding: 4px 14px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
     }
 
     [data-testid="stForm"] {
-        background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%) !important;
-        border: 2px solid #F59E0B !important;
+        background: #FFFFFF !important;
+        border: 2px solid #BFDBFE !important;
         border-radius: 18px !important;
         padding: 22px 24px !important;
-        box-shadow: 0 10px 26px rgba(217, 119, 6, 0.12) !important;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05) !important;
         margin-bottom: 18px !important;
     }
 
     div[data-baseweb="input"] > div {
-        background-color: #FFFFFF !important;
-        border: 2px solid #93C5FD !important;
+        background-color: #F8FAFC !important;
+        border: 1.5px solid #93C5FD !important;
         border-radius: 12px !important;
-        color: #0F172A !important;
     }
 
     div[data-baseweb="input"] input {
@@ -94,57 +92,69 @@ st.markdown(
     }
 
     .role-card {
-        border-radius: 20px !important;
-        padding: 24px 26px !important;
+        border-radius: 18px !important;
+        padding: 22px 24px !important;
         margin-top: 14px !important;
         margin-bottom: 18px !important;
-        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.13) !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
     }
 
     .cat-pill {
         display: inline-block;
-        padding: 6px 14px;
+        padding: 5px 13px;
         border-radius: 999px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
         margin-bottom: 10px;
     }
 
-    .info-strip {
-        background: rgba(255, 255, 255, 0.88);
+    .order-box {
+        display: inline-block;
+        margin-top: 6px;
+        margin-bottom: 10px;
+        padding: 7px 14px;
+        border-radius: 10px;
+        background: #FFFBEB;
+        border: 1.5px solid #FCD34D;
+        color: #92400E;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .info-box {
+        background: #FFFFFF;
         border-radius: 12px;
-        padding: 14px 16px;
-        margin-top: 12px;
+        padding: 13px 16px;
+        margin-top: 10px;
         color: #1E293B;
+        border: 1px solid #E2E8F0;
     }
 
     [data-testid="stFormSubmitButton"] > button {
-        background: linear-gradient(135deg, #1D4ED8 0%, #BE123C 55%, #D97706 100%) !important;
+        background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%) !important;
         color: #FFFFFF !important;
-        border: 1.5px solid #FDE68A !important;
+        border: none !important;
         border-radius: 12px !important;
-        font-weight: 800 !important;
-        padding: 11px 22px !important;
-        font-size: 1.02rem !important;
-        letter-spacing: 0.03em !important;
+        font-weight: 700 !important;
+        padding: 10px 20px !important;
+        font-size: 1rem !important;
     }
 
     [data-testid="stFormSubmitButton"] > button:hover {
-        opacity: 0.93 !important;
-        transform: translateY(-1px);
+        opacity: 0.94 !important;
     }
 
-    .footer-barreau {
+    .footer-clear {
         text-align: center;
         font-size: 0.84rem;
-        color: #1E293B;
-        margin-top: 28px;
+        color: #475569;
+        margin-top: 26px;
         padding: 14px;
-        background: rgba(255, 255, 255, 0.75);
+        background: rgba(255, 255, 255, 0.85);
         border-radius: 12px;
-        border: 1px solid #CBD5E1;
+        border: 1px solid #E2E8F0;
     }
     </style>
     """,
@@ -153,71 +163,74 @@ st.markdown(
 
 
 # ==============================================================================
-# NORMALISATION & RECHERCHE INDÉPENDANTE DE L'ORDRE DES MOTS
+# NORMALISATION INSENSIBLE AUX MAJUSCULES, ACCENTS & ORDRE DES MOTS
 # ==============================================================================
 def normalize_words(text: str) -> Counter:
     cleaned = unicodedata.normalize("NFD", str(text))
     without_accents = "".join(
         ch for ch in cleaned if unicodedata.category(ch) != "Mn"
     )
-    # Remplace tirets, apostrophes et ponctuations par des espaces
-    alpha_only = re.sub(r"[^a-zA-Z0-9\s]", " ", without_accents.lower())
-    # Supprime les 'h' muets et réduit les consonnes doubles (ex: darghouth -> dargout, fekih -> feki)
-    no_h = alpha_only.replace("h", "")
-    reduced = re.sub(r"([bcdfgjklmnpqrstvwxz])\1+", r"\1", no_h)
-    words = [w for w in reduced.split() if w]
-    return Counter(words)
+    # Minuscules + séparation des mots (ignore tirets, apostrophes, ponctuation)
+    words_only = re.sub(r"[^a-zA-Z0-9\s]", " ", without_accents.lower())
+    # Tolérance légère sur les variantes orthographiques fréquentes (ex: fekih/feki, darghouth/dargouth)
+    normalized_tokens = []
+    for tok in words_only.split():
+        t = tok.replace("h", "") if len(tok) > 1 else tok
+        t = re.sub(r"([bcdfgjklmnpqrstvwxz])\1+", r"\1", t)
+        if t:
+            normalized_tokens.append(t)
+    return Counter(normalized_tokens)
 
 
 # ==============================================================================
-# PALETTES VIVES PAR PROCÈS
+# PALETTES CLAIRES ET DOUCES PAR PROCÈS
 # ==============================================================================
 PROCES_STYLES = {
     "Procès 1 – L'affaire des viols de Mazan (S1C1)": {
-        "accent": "#BE123C",
-        "card_bg": "linear-gradient(135deg, #FFE4E6 0%, #FFF1F2 50%, #FFFFFF 100%)",
-        "border": "#FB7185",
-        "badge_bg": "#BE123C",
-        "badge_text": "#FFFFFF",
+        "accent": "#9F1239",
+        "card_bg": "linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 100%)",
+        "border": "#FECDD3",
+        "badge_bg": "#FFE4E6",
+        "badge_text": "#9F1239",
         "icon": "⚖️",
     },
     "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)": {
-        "accent": "#1D4ED8",
-        "card_bg": "linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 50%, #FFFFFF 100%)",
-        "border": "#60A5FA",
-        "badge_bg": "#1D4ED8",
-        "badge_text": "#FFFFFF",
+        "accent": "#1E40AF",
+        "card_bg": "linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%)",
+        "border": "#BFDBFE",
+        "badge_bg": "#DBEAFE",
+        "badge_text": "#1E40AF",
         "icon": "🏛️",
     },
     "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)": {
-        "accent": "#047857",
-        "card_bg": "linear-gradient(135deg, #D1FAE5 0%, #ECFDF5 50%, #FFFFFF 100%)",
-        "border": "#34D399",
-        "badge_bg": "#047857",
-        "badge_text": "#FFFFFF",
+        "accent": "#065F46",
+        "card_bg": "linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%)",
+        "border": "#A7F3D0",
+        "badge_bg": "#D1FAE5",
+        "badge_text": "#065F46",
         "icon": "🦅",
     },
     "Procès 4 – L'affaire Nico Charcory (S1C4)": {
-        "accent": "#C2410C",
-        "card_bg": "linear-gradient(135deg, #FFEDD5 0%, #FFF7ED 50%, #FFFFFF 100%)",
-        "border": "#FB923C",
-        "badge_bg": "#C2410C",
-        "badge_text": "#FFFFFF",
+        "accent": "#9A3412",
+        "card_bg": "linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%)",
+        "border": "#FED7AA",
+        "badge_bg": "#FFEDD5",
+        "badge_text": "#9A3412",
         "icon": "📜",
     },
     "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)": {
-        "accent": "#6D28D9",
-        "card_bg": "linear-gradient(135deg, #EDE9FE 0%, #F5F3FF 50%, #FFFFFF 100%)",
-        "border": "#A78BFA",
-        "badge_bg": "#6D28D9",
-        "badge_text": "#FFFFFF",
+        "accent": "#5B21B6",
+        "card_bg": "linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 100%)",
+        "border": "#DDD6FE",
+        "badge_bg": "#EDE9FE",
+        "badge_text": "#5B21B6",
         "icon": "🩺",
     },
 }
 
 
 # ==============================================================================
-# BASE OFFICIELLE DES ATTRIBUTIONS — PMFSUITS 1.0 (5 PROCÈS)
+# BASE OFFICIELLE MISE À JOUR + ORDRE DE PASSAGE
 # ==============================================================================
 ASSIGNMENTS_DB = [
     # --- PROCÈS 1 : L'affaire des viols de Mazan (S1C1) ---
@@ -227,7 +240,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Magistrat du siège — Co-préside l'audience, veille au bon déroulement des débats et délibère sur le verdict.",
+        "ordre_passage": None,
+        "description": "Magistrat du siège — Co-préside l'audience, veille au déroulement des débats et délibère.",
     },
     {
         "eleve": "Ilef Cherif",
@@ -235,6 +249,7 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Magistrat du siège — Co-préside l'audience, interroge les parties et participe au délibéré.",
     },
     {
@@ -243,6 +258,7 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Magistrat du siège — Co-préside l'audience, veille à l'équité des débats et statue avec la cour.",
     },
     {
@@ -251,7 +267,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Greffier",
         "categorie": "Rôle institutionnel",
-        "description": "Authentifie les actes de la procédure, consigne le déroulement des débats et assiste la cour.",
+        "ordre_passage": None,
+        "description": "Authentifie les actes de la procédure et assure le suivi de l'audience.",
     },
     {
         "eleve": "Camillia Kanzari",
@@ -259,6 +276,7 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Ministère public — Représente la société, soutient l'accusation et prononce le réquisitoire.",
     },
     {
@@ -267,7 +285,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
-        "description": "Ministère public — Représente la société, interroge l'accusé et les témoins, et requiert la peine.",
+        "ordre_passage": None,
+        "description": "Ministère public — Interroge les témoins et l'accusé et requiert la peine.",
     },
     {
         "eleve": "Yasmine Oudi",
@@ -275,7 +294,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Assure la défense de l'accusé, veille au respect des droits de la défense et prononce la plaidoirie.",
+        "ordre_passage": None,
+        "description": "Assure la défense de l'accusé et prononce la plaidoirie.",
     },
     {
         "eleve": "Mehdi Cherif",
@@ -283,15 +303,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Assure la défense de l'accusé, contre-interroge les témoins et plaide devant la cour.",
-    },
-    {
-        "eleve": "Khadija Ben Haj Yahia",
-        "aliases": ["Khadija Ben Hadj Yahia"],
-        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
-        "role": "Dominik Pelicourt",
-        "categorie": "Personnage nominatif • Accusé principal",
-        "description": "Accusé principal au cœur du dossier S1C1.",
+        "ordre_passage": None,
+        "description": "Assure la défense de l'accusé, contre-interroge et plaide devant la cour.",
     },
     {
         "eleve": "Sarra Sassi",
@@ -299,47 +312,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Giselda Pelicourt",
         "categorie": "Personnage nominatif • Victime",
-        "description": "Victime et partie civile principale dans l'affaire.",
-    },
-    {
-        "eleve": "Nour Jedidi",
-        "aliases": [],
-        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
-        "role": "Carol-Ann Darianov",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Fille du couple Pelicourt — Témoigne sur les répercussions familiales et l'affaire.",
-    },
-    {
-        "eleve": "Dina Mzoughi",
-        "aliases": [],
-        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
-        "role": "Davy Pelicourt",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Fils du couple Pelicourt — Témoigne à la barre.",
-    },
-    {
-        "eleve": "Jude Bouasker",
-        "aliases": [],
-        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
-        "role": "Florio Pelicourt",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Fils du couple Pelicourt — Témoigne à la barre.",
-    },
-    {
-        "eleve": "Celia Menaa",
-        "aliases": [],
-        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
-        "role": "Joëllian Pelicourt",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Frère de Dominik Pelicourt — Témoigne sur le passé et la personnalité de l'accusé.",
-    },
-    {
-        "eleve": "Rimes Nahlaoui",
-        "aliases": [],
-        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
-        "role": "Ginetta Pelicourt",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Demi-sœur de l'accusé principal — Témoigne à l'audience.",
+        "ordre_passage": "1er passage sur 8 (Victime)",
+        "description": "Victime — Ouvre l'ordre de passage officiel de l'audience.",
     },
     {
         "eleve": "Alya Hadj Ali",
@@ -347,7 +321,62 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
         "role": "Alyss Lefévrel",
         "categorie": "Personnage nominatif • Témoin",
-        "description": "Ancienne collègue de l'accusé — Apporte son témoignage sur son comportement professionnel.",
+        "ordre_passage": "2e passage sur 8 (Ancienne collègue de l'accusé)",
+        "description": "Ancienne collègue de l'accusé — Témoigne en 2e position.",
+    },
+    {
+        "eleve": "Celia Menaa",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Joëllian Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "3e passage sur 8 (Frère de Dominik Pelicourt)",
+        "description": "Frère de Dominik Pelicourt — Passe à la barre en 3e position.",
+    },
+    {
+        "eleve": "Rimes Nahlaoui",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Ginetta Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "4e passage sur 8 (Demi-sœur de l'accusé principal)",
+        "description": "Demi-sœur de l'accusé principal — Passe à la barre en 4e position.",
+    },
+    {
+        "eleve": "Nour Jedidi",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Carol-Ann Darianov",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "5e passage sur 8 (Fille du couple)",
+        "description": "Fille du couple — Passe à la barre en 5e position.",
+    },
+    {
+        "eleve": "Dina Mzoughi",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Davy Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "6e passage sur 8 (Fils du couple)",
+        "description": "Fils du couple — Passe à la barre en 6e position.",
+    },
+    {
+        "eleve": "Jude Bouasker",
+        "aliases": [],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Florio Pelicourt",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "7e passage sur 8 (Fils du couple)",
+        "description": "Fils du couple — Passe à la barre en 7e position.",
+    },
+    {
+        "eleve": "Khadija Ben Haj Yahia",
+        "aliases": ["Khadija Ben Hadj Yahia"],
+        "proces": "Procès 1 – L'affaire des viols de Mazan (S1C1)",
+        "role": "Dominik Pelicourt",
+        "categorie": "Personnage nominatif • Accusé principal",
+        "ordre_passage": "8e passage sur 8 — Dernier à passer (Accusé principal)",
+        "description": "Accusé principal — Clôture l'ordre de passage de l'audience.",
     },
 
     # --- PROCÈS 2 : L'affaire Sacco et Vanzetti (S1C2) ---
@@ -357,7 +386,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Préside l'audience, dirige les débats et veille au respect de la procédure.",
+        "ordre_passage": None,
+        "description": "Préside l'audience et dirige les débats.",
     },
     {
         "eleve": "Mayara Hamaoui",
@@ -365,7 +395,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Greffier",
         "categorie": "Rôle institutionnel",
-        "description": "Assure le suivi de la procédure et l'enregistrement officiel de l'audience.",
+        "ordre_passage": None,
+        "description": "Assure le suivi de la procédure et l'enregistrement de l'audience.",
     },
     {
         "eleve": "Sarra Bouraoui",
@@ -373,7 +404,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
-        "description": "Représente l'État et soutient l'accusation contre Nicola Sacco et Bartolomeo Vanzetti.",
+        "ordre_passage": None,
+        "description": "Représente l'État et soutient l'accusation.",
     },
     {
         "eleve": "Fares Fitouri",
@@ -381,7 +413,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
-        "description": "Représente l'État, mène l'accusation et prononce le réquisitoire.",
+        "ordre_passage": None,
+        "description": "Représente l'État et prononce le réquisitoire.",
     },
     {
         "eleve": "Maya Aissa",
@@ -389,7 +422,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Défend les accusés Sacco et Vanzetti et conteste les preuves à charge.",
+        "ordre_passage": None,
+        "description": "Défend les accusés et conteste les charges.",
     },
     {
         "eleve": "Selima Bouchoucha",
@@ -397,23 +431,26 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Défend les accusés, interroge les témoins et plaide l'acquittement.",
+        "ordre_passage": None,
+        "description": "Défend les accusés et plaide devant la cour.",
     },
     {
-        "eleve": "Elyes Torjemane",
-        "aliases": ["Elias Torjemane"],
+        "eleve": "Selima Khenissi",
+        "aliases": ["Salima Khenissi"],
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
-        "role": "Nicola Sacco",
-        "categorie": "Personnage nominatif • Accusé",
-        "description": "Accusé — Cordonnier italien et militant anarchiste.",
+        "role": "Celestino Madeiros",
+        "categorie": "Personnage nominatif • Criminel / Témoin",
+        "ordre_passage": "1er passage sur 9 (Criminel / Témoin)",
+        "description": "Criminel / Témoin — Ouvre l'ordre de passage de l'audience.",
     },
     {
-        "eleve": "Abdeljaoued Tesnime",
-        "aliases": ["Tesnime Abdeljaoued"],
+        "eleve": "Malek Lajnef",
+        "aliases": [],
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
-        "role": "Bartolomeo Vanzetti",
-        "categorie": "Personnage nominatif • Accusé",
-        "description": "Accusé — Marchand de poisson italien et militant anarchiste.",
+        "role": "James Hamilton",
+        "categorie": "Personnage nominatif • Expert",
+        "ordre_passage": "2e passage sur 9 (Expert en balistique)",
+        "description": "Expert en balistique — Passe à la barre en 2e position.",
     },
     {
         "eleve": "Moncef Taoufik Mzabi",
@@ -421,23 +458,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Lewis Wade",
         "categorie": "Personnage nominatif • Témoin",
-        "description": "Employé de l'usine — Témoin oculaire appelé à la barre.",
-    },
-    {
-        "eleve": "Lydia Meddeb",
-        "aliases": [],
-        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
-        "role": "Capitaine William Proctor",
-        "categorie": "Personnage nominatif • Témoin / Officier",
-        "description": "Officier de police — Témoigne sur l'enquête et les constatations.",
-    },
-    {
-        "eleve": "Sarra Ben Jalel",
-        "aliases": ["Sara Ben Jalel"],
-        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
-        "role": "Shelley Neal",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Commerçant — Témoin des faits survenus le jour du braquage.",
+        "ordre_passage": "3e passage sur 9 (Employé de l'usine)",
+        "description": "Employé de l'usine — Passe à la barre en 3e position.",
     },
     {
         "eleve": "Mariem Baya Jeddi",
@@ -445,7 +467,17 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Giuseppe Andrower",
         "categorie": "Personnage nominatif • Témoin",
-        "description": "Employé du consulat d'Italie à Boston — Témoigne en faveur de l'alibi de Sacco.",
+        "ordre_passage": "4e passage sur 9 (Employé du consulat d'Italie à Boston)",
+        "description": "Employé du consulat d'Italie à Boston — Passe à la barre en 4e position.",
+    },
+    {
+        "eleve": "Sarra Ben Jalel",
+        "aliases": ["Sara Ben Jalel"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Shelley Neal",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "5e passage sur 9 (Commerçant)",
+        "description": "Commerçant — Passe à la barre en 5e position.",
     },
     {
         "eleve": "Fares Ghali",
@@ -453,23 +485,35 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
         "role": "Placido Cappelletti",
         "categorie": "Personnage nominatif • Témoin",
-        "description": "Client — Témoin cité lors de l'audience.",
+        "ordre_passage": "6e passage sur 9 (Client)",
+        "description": "Client — Passe à la barre en 6e position.",
     },
     {
-        "eleve": "Ines Ammar",
+        "eleve": "Lydia Meddeb",
         "aliases": [],
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
-        "role": "Celestino Madeiros",
-        "categorie": "Personnage nominatif • Criminel / Témoin",
-        "description": "Criminel / Témoin dont les aveux rebattent les cartes de l'affaire.",
+        "role": "Capitaine William Proctor",
+        "categorie": "Personnage nominatif • Témoin / Officier",
+        "ordre_passage": "7e passage sur 9 (Officier de police)",
+        "description": "Officier de police — Passe à la barre en 7e position.",
     },
     {
-        "eleve": "Ines Boussaidi",
-        "aliases": [],
+        "eleve": "Elyes Torjemane",
+        "aliases": ["Elias Torjemane"],
         "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
-        "role": "James Hamilton",
-        "categorie": "Personnage nominatif • Expert",
-        "description": "Expert en balistique — Analyse les douilles et l'arme attribuée à Sacco.",
+        "role": "Nicola Sacco",
+        "categorie": "Personnage nominatif • Accusé",
+        "ordre_passage": "8e passage sur 9 — Avant-dernier (Accusé)",
+        "description": "Accusé (cordonnier italien et militant anarchiste) — Passe en 8e position (avant-dernier).",
+    },
+    {
+        "eleve": "Abdeljaoued Tesnime",
+        "aliases": ["Tesnime Abdeljaoued"],
+        "proces": "Procès 2 – L'affaire Sacco et Vanzetti (S1C2)",
+        "role": "Bartolomeo Vanzetti",
+        "categorie": "Personnage nominatif • Accusé",
+        "ordre_passage": "9e passage sur 9 — Dernier à passer (Accusé)",
+        "description": "Accusé (marchand de poisson italien et militant anarchiste) — Clôture l'audience.",
     },
 
     # --- PROCÈS 3 : L'affaire Napoléon Bonaparte (S1C3) ---
@@ -479,7 +523,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Préside la Haute Cour et dirige les débats historiques et juridiques.",
+        "ordre_passage": None,
+        "description": "Préside la Haute Cour et dirige les débats.",
     },
     {
         "eleve": "Sarra Hamida",
@@ -487,7 +532,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Siège à la Haute Cour, interroge l'accusé et les témoins, et délibère.",
+        "ordre_passage": None,
+        "description": "Siège à la Haute Cour et participe au délibéré.",
     },
     {
         "eleve": "Selima Mokrani",
@@ -495,7 +541,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Siège à la Haute Cour et statue sur la responsabilité de l'Empereur.",
+        "ordre_passage": None,
+        "description": "Siège à la Haute Cour et statue sur l'affaire.",
     },
     {
         "eleve": "Baya Haj Ali",
@@ -503,7 +550,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Greffier",
         "categorie": "Rôle institutionnel",
-        "description": "Assure la rédaction des actes et le suivi formel de la Haute Cour.",
+        "ordre_passage": None,
+        "description": "Assure la rédaction des actes de la Haute Cour.",
     },
     {
         "eleve": "Sohane Wawrzynowski",
@@ -511,14 +559,16 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
-        "description": "Soutient l'accusation d'État contre Napoléon Bonaparte.",
+        "ordre_passage": None,
+        "description": "Soutient l'accusation d'État.",
     },
     {
-        "eleve": "Lynda Mlaouhia",
-        "aliases": ["Linda Mlaouhia"],
+        "eleve": "Yasmine Ben Rhouma",
+        "aliases": [],
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Soutient l'accusation d'État et prononce le réquisitoire.",
     },
     {
@@ -527,7 +577,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Assure la défense de l'Empereur devant la Haute Cour.",
+        "ordre_passage": None,
+        "description": "Assure la défense de l'Empereur.",
     },
     {
         "eleve": "Yasmine Rahmouni",
@@ -535,55 +586,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Assure la défense de Napoléon Bonaparte et plaide son héritage.",
-    },
-    {
-        "eleve": "Mehdi Zenkri",
-        "aliases": [],
-        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
-        "role": "Napoléon Bonaparte",
-        "categorie": "Personnage nominatif • Accusé",
-        "description": "Accusé — Ancien Empereur des Français.",
-    },
-    {
-        "eleve": "Eya Haj Salem",
-        "aliases": ["Eya Hadj Salem"],
-        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
-        "role": "Madame de Staël",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Écrivaine et intellectuelle — Critique majeure du régime impérial.",
-    },
-    {
-        "eleve": "Yasmine Ben Rhouma",
-        "aliases": [],
-        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
-        "role": "Lazare Carnot",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Homme politique et ancien ministre de la Guerre.",
-    },
-    {
-        "eleve": "Inès Stella Daly",
-        "aliases": ["Ines Daly", "Stella Daly"],
-        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
-        "role": "Benjamin Constant",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Homme politique et intellectuel libéral.",
-    },
-    {
-        "eleve": "Adam Kazdaghli",
-        "aliases": [],
-        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
-        "role": "Jean-Jacques-Régis de Cambacérès",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Ancien deuxième consul et archichancelier de l'Empire.",
-    },
-    {
-        "eleve": "Ahmed Kharrat",
-        "aliases": [],
-        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
-        "role": "Charles-Maurice de Talleyrand",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Diplomate et ancien ministre des Affaires étrangères.",
+        "ordre_passage": None,
+        "description": "Assure la défense de Napoléon Bonaparte et plaide devant la Haute Cour.",
     },
     {
         "eleve": "Youssef Yaiche",
@@ -591,7 +595,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Pierre Daru",
         "categorie": "Personnage nominatif • Témoin",
-        "description": "Homme d'État et administrateur de l'Empire.",
+        "ordre_passage": "1er passage sur 8 (Homme d'État et administrateur)",
+        "description": "Homme d'État et administrateur — Ouvre l'ordre de passage des témoins.",
     },
     {
         "eleve": "Yasmine Mahjoub",
@@ -599,7 +604,71 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
         "role": "Philippe-Paul de Ségur",
         "categorie": "Personnage nominatif • Témoin",
-        "description": "Général et historien militaire des campagnes napoléoniennes.",
+        "ordre_passage": "2e passage sur 8 (Général et historien militaire)",
+        "description": "Général et historien militaire — Passe à la barre en 2e position.",
+    },
+    {
+        "eleve": "Lynda Mlaouhia",
+        "aliases": ["Linda Mlaouhia"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Lazare Carnot",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "3e passage sur 8 (Homme politique et ancien ministre de la Guerre)",
+        "description": "Homme politique et ancien ministre de la Guerre — Passe à la barre en 3e position.",
+    },
+    {
+        "eleve": "Adam Kazdaghli",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Jean-Jacques-Régis de Cambacérès",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "4e passage sur 8 (Ancien deuxième consul)",
+        "description": "Ancien deuxième consul — 4e passage sur 8 (Selim Mzabi figure également sur la ligne de passage).",
+    },
+    {
+        "eleve": "Selim Mzabi",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Jean-Jacques-Régis de Cambacérès (Ordre de passage)",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "4e passage sur 8 (Ancien deuxième consul)",
+        "description": "Indiqué en 4e position sur le tableau officiel d'ordre de passage du Procès 3.",
+    },
+    {
+        "eleve": "Ahmed Kharrat",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Charles-Maurice de Talleyrand",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "5e passage sur 8 (Diplomate et ancien ministre des Affaires étrangères)",
+        "description": "Diplomate et ancien ministre des Affaires étrangères — Passe en 5e position.",
+    },
+    {
+        "eleve": "Inès Stella Daly",
+        "aliases": ["Ines Daly", "Stella Daly"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Benjamin Constant",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "6e passage sur 8 (Homme politique et intellectuel libéral)",
+        "description": "Homme politique et intellectuel libéral — Passe en 6e position.",
+    },
+    {
+        "eleve": "Eya Haj Salem",
+        "aliases": ["Eya Hadj Salem"],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Madame de Staël",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "7e passage sur 8 (Écrivaine et intellectuelle)",
+        "description": "Écrivaine et intellectuelle — Passe en 7e position.",
+    },
+    {
+        "eleve": "Mehdi Zenkri",
+        "aliases": [],
+        "proces": "Procès 3 – L'affaire Napoléon Bonaparte (S1C3)",
+        "role": "Napoléon Bonaparte",
+        "categorie": "Personnage nominatif • Accusé",
+        "ordre_passage": "8e passage sur 8 — Dernier à passer (Accusé)",
+        "description": "Accusé (Ancien Empereur des Français) — Clôture l'audience.",
     },
 
     # --- PROCÈS 4 : L'affaire Nico Charcory (S1C4) ---
@@ -609,7 +678,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Préside le tribunal correctionnel et dirige l'instruction à l'audience.",
+        "ordre_passage": None,
+        "description": "Préside le tribunal correctionnel et dirige les débats.",
     },
     {
         "eleve": "Lyne Naouali",
@@ -617,7 +687,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Assesseur au tribunal correctionnel — Interroge les prévenus et délibère.",
+        "ordre_passage": None,
+        "description": "Assesseur au tribunal correctionnel et participe au délibéré.",
     },
     {
         "eleve": "Sarah Zouiten",
@@ -625,7 +696,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Assesseur au tribunal correctionnel — Participe aux débats et au jugement.",
+        "ordre_passage": None,
+        "description": "Assesseur au tribunal correctionnel et statue avec le tribunal.",
     },
     {
         "eleve": "Kenza Smat",
@@ -633,7 +705,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Greffier",
         "categorie": "Rôle institutionnel",
-        "description": "Assure le suivi d'audience et la tenue du plumitif.",
+        "ordre_passage": None,
+        "description": "Assure le suivi d'audience.",
     },
     {
         "eleve": "Linda Habassi",
@@ -641,6 +714,7 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Représente le PNF / Ministère public et soutient l'accusation.",
     },
     {
@@ -649,6 +723,7 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Représente le PNF / Ministère public et prononce le réquisitoire.",
     },
     {
@@ -657,7 +732,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Défend les prévenus et plaide la relaxe devant le tribunal.",
+        "ordre_passage": None,
+        "description": "Défend les prévenus et plaide devant le tribunal.",
     },
     {
         "eleve": "Adam Bibi",
@@ -665,71 +741,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Défend les prévenus et conteste les charges financières.",
-    },
-    {
-        "eleve": "Adam Kazdaghli",
-        "aliases": [],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Nico Charcory",
-        "categorie": "Personnage nominatif • Accusé",
-        "description": "Accusé — Ex-président de la République française.",
-    },
-    {
-        "eleve": "Adam Feki",
-        "aliases": ["Adam Fekih"],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Entropic Géant",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Ancien bras droit de Nico Charcory.",
-    },
-    {
-        "eleve": "Sofia Zouari",
-        "aliases": [],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Fabrice Mangefeu",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Ancien ministre cité dans l'affaire.",
-    },
-    {
-        "eleve": "Sarra Behia Khedher",
-        "aliases": ["Behiasarra Khedher", "Behia Khedher", "Sarra Khedher"],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Zakaria Takis",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Messager — Intermédiaire clé au cœur du dossier.",
-    },
-    {
-        "eleve": "Emna Chargui",
-        "aliases": [],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Celia Cigar-Albinos",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Ex-épouse de Charcory.",
-    },
-    {
-        "eleve": "Sarra Chaouach",
-        "aliases": ["Sara Chaouach"],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Cari Burgundi",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Épouse de Charcory.",
-    },
-    {
-        "eleve": "Meriem Chargui",
-        "aliases": ["Mariem Chargui"],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Abdelaziz Snoussi",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Ancien bras droit de Kadhafi et chef des services secrets.",
-    },
-    {
-        "eleve": "Selim Dargouth",
-        "aliases": ["Selim Darghouth"],
-        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
-        "role": "Laif Quebecfi",
-        "categorie": "Personnage nominatif • Témoin",
-        "description": "Fils cadet de Mouammar Kadhafi.",
+        "ordre_passage": None,
+        "description": "Défend les prévenus et conteste les poursuites.",
     },
     {
         "eleve": "Hamza Maalej",
@@ -737,7 +750,80 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
         "role": "Paolo Morine",
         "categorie": "Personnage nominatif • Enquêteur / Témoin",
-        "description": "Commandant de l'Office central (OCLCIFF).",
+        "ordre_passage": "1er passage sur 9 (Commandant de l'Office central OCLCIFF)",
+        "description": "Commandant de l'Office central OCLCIFF — Ouvre l'ordre de passage.",
+    },
+    {
+        "eleve": "Sofia Zouari",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Fabrice Mangefeu",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "2e passage sur 9 (Ancien ministre)",
+        "description": "Ancien ministre — Passe à la barre en 2e position.",
+    },
+    {
+        "eleve": "Adam Feki",
+        "aliases": ["Adam Fekih"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Entropic Géant",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "3e passage sur 9 (Ancien bras droit de Nico Charcory)",
+        "description": "Ancien bras droit de Nico Charcory — Passe en 3e position.",
+    },
+    {
+        "eleve": "Emna Chargui",
+        "aliases": [],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Celia Cigar-Albinos",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "4e passage sur 9 (Ex-épouse de Charcory)",
+        "description": "Ex-épouse de Charcory — Passe en 4e position.",
+    },
+    {
+        "eleve": "Sarra Chaouach",
+        "aliases": ["Sara Chaouach"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Cari Burgundi",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "5e passage sur 9 (Épouse de Charcory)",
+        "description": "Épouse de Charcory — Passe en 5e position.",
+    },
+    {
+        "eleve": "Meriem Chargui",
+        "aliases": ["Mariem Chargui"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Abdelaziz Snoussi",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "6e passage sur 9 (Ancien bras droit de Kadhafi et chef des services secrets)",
+        "description": "Ancien bras droit de Kadhafi et chef des services secrets — Passe en 6e position.",
+    },
+    {
+        "eleve": "Selim Dargouth",
+        "aliases": ["Selim Darghouth"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Laif Quebecfi",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "7e passage sur 9 (Fils cadet de Mouammar Kadhafi)",
+        "description": "Fils cadet de Mouammar Kadhafi — Passe en 7e position.",
+    },
+    {
+        "eleve": "Sarra Behia Khedher",
+        "aliases": ["Behiasarra Khedher", "Behia Khedher", "Sarra Khedher"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Zakaria Takis",
+        "categorie": "Personnage nominatif • Témoin",
+        "ordre_passage": "8e passage sur 9 (Messager)",
+        "description": "Messager — Passe en 8e position.",
+    },
+    {
+        "eleve": "David Dakhila",
+        "aliases": ["David"],
+        "proces": "Procès 4 – L'affaire Nico Charcory (S1C4)",
+        "role": "Nico Charcory",
+        "categorie": "Personnage nominatif • Accusé",
+        "ordre_passage": "9e passage sur 9 — Dernier à passer (Accusé)",
+        "description": "Accusé (Ex-président de la République française) — Clôture l'audience.",
     },
 
     # --- PROCÈS 5 : L'affaire du Dr Jack Kevorkian (S1C5) ---
@@ -747,7 +833,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Juge",
         "categorie": "Rôle institutionnel",
-        "description": "Préside la cour, dirige les débats sur les enjeux juridiques et éthiques, et rend le verdict.",
+        "ordre_passage": None,
+        "description": "Préside la cour, dirige les débats et rend le verdict.",
     },
     {
         "eleve": "Youssef Sellami",
@@ -755,7 +842,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Greffier",
         "categorie": "Rôle institutionnel",
-        "description": "Assure l'enregistrement des débats et la régularité de l'audience.",
+        "ordre_passage": None,
+        "description": "Assure l'enregistrement des débats.",
     },
     {
         "eleve": "Skander Fatnassi",
@@ -763,6 +851,7 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Représente l'État et soutient l'accusation.",
     },
     {
@@ -771,15 +860,17 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Procureur",
         "categorie": "Rôle institutionnel",
+        "ordre_passage": None,
         "description": "Représente l'État et prononce le réquisitoire.",
     },
     {
-        "eleve": "Yassine Ben Ammar",
+        "eleve": "Abdelaziz Ben Nacef",
         "aliases": [],
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Assure la défense du Dr Jack Kevorkian.",
+        "ordre_passage": None,
+        "description": "Assure la défense du médecin.",
     },
     {
         "eleve": "Idriss Zaafouri",
@@ -787,47 +878,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Avocat de la Défense",
         "categorie": "Rôle institutionnel",
-        "description": "Assure la défense du médecin et plaide la liberté et la dignité des patients.",
-    },
-    {
-        "eleve": "Fares Bettaieb",
-        "aliases": [],
-        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
-        "role": "Jack Kevorkian",
-        "categorie": "Personnage nominatif • Accusé",
-        "description": "Accusé — Médecin et pathologiste américain.",
-    },
-    {
-        "eleve": "Farah Borgi",
-        "aliases": [],
-        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
-        "role": "Janet Adkins",
-        "categorie": "Personnage nominatif • Patiente",
-        "description": "Patiente américaine au centre du dossier médical et éthique.",
-    },
-    {
-        "eleve": "Abdelaziz Ben Nacef",
-        "aliases": [],
-        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
-        "role": "Mary Anderson",
-        "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Proche fictive d'un ancien patient — Témoigne à l'audience.",
-    },
-    {
-        "eleve": "Malek Lajnef",
-        "aliases": [],
-        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
-        "role": "Dr Janet Good",
-        "categorie": "Personnage nominatif • Médecin / Témoin",
-        "description": "Médecin — Apporte son éclairage médical et humain.",
-    },
-    {
-        "eleve": "Selima Khenissi",
-        "aliases": ["Salima Khenissi"],
-        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
-        "role": "Dr Michael Baden",
-        "categorie": "Personnage nominatif • Expert",
-        "description": "Médecin légiste américain / Expert — Présente les constatations médico-légales.",
+        "ordre_passage": None,
+        "description": "Assure la défense du médecin et plaide devant la cour.",
     },
     {
         "eleve": "Ismail Ben Cheikh",
@@ -835,7 +887,8 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Thomas Miller",
         "categorie": "Personnage nominatif • Proche / Témoin",
-        "description": "Frère d'un patient décédé — Témoigne devant la cour.",
+        "ordre_passage": "1er passage sur 7 (Frère d'un patient décédé)",
+        "description": "Frère d'un patient décédé — Ouvre l'ordre de passage de l'audience.",
     },
     {
         "eleve": "Ali Daoud",
@@ -843,7 +896,53 @@ ASSIGNMENTS_DB = [
         "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
         "role": "Dr Jacob Appel",
         "categorie": "Personnage nominatif • Expert",
-        "description": "Médecin, avocat et spécialiste de bioéthique.",
+        "ordre_passage": "2e passage sur 7 (Médecin, avocat et spécialiste de bioéthique)",
+        "description": "Médecin, avocat et spécialiste de bioéthique — Passe en 2e position.",
+    },
+    {
+        "eleve": "Yassine Ben Ammar",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Mary Anderson",
+        "categorie": "Personnage nominatif • Proche / Témoin",
+        "ordre_passage": "3e passage sur 7 (Proche fictive d'un ancien patient)",
+        "description": "Proche fictive d'un ancien patient — Passe en 3e position.",
+    },
+    {
+        "eleve": "Ines Boussaidi",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Dr Janet Good",
+        "categorie": "Personnage nominatif • Médecin / Témoin",
+        "ordre_passage": "4e passage sur 7 (Médecin)",
+        "description": "Médecin — Passe en 4e position.",
+    },
+    {
+        "eleve": "Ines Ammar",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Dr Michael Baden",
+        "categorie": "Personnage nominatif • Expert",
+        "ordre_passage": "5e passage sur 7 (Médecin légiste américain / Expert)",
+        "description": "Médecin légiste américain / Expert — Passe en 5e position.",
+    },
+    {
+        "eleve": "Farah Borgi",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Janet Adkins",
+        "categorie": "Personnage nominatif • Patiente",
+        "ordre_passage": "6e passage sur 7 (Patiente américaine)",
+        "description": "Patiente américaine — Passe en 6e position.",
+    },
+    {
+        "eleve": "Fares Bettaieb",
+        "aliases": [],
+        "proces": "Procès 5 – L'affaire du Dr Jack Kevorkian (S1C5)",
+        "role": "Jack Kevorkian",
+        "categorie": "Personnage nominatif • Accusé",
+        "ordre_passage": "7e passage sur 7 — Dernier à passer (Accusé)",
+        "description": "Accusé (Médecin et pathologiste américain) — Clôture l'audience.",
     },
 ]
 
@@ -865,15 +964,15 @@ def find_assignments(query: str) -> list[dict]:
 
 
 # ==============================================================================
-# INTERFACE UTILISATEUR — PORTAIL D'ATTRIBUTION PMFSUITS 1.0
+# INTERFACE UTILISATEUR — PORTAIL CLAIR PMFSUITS 1.0
 # ==============================================================================
 st.markdown(
     """
-    <div class="hero-suits">
-        <span class="gold-badge">Le Barreau PMF • Édition Officielle</span>
+    <div class="hero-clear">
+        <span class="clear-tag">Le Barreau PMF • Liste Officielle Mise à Jour</span>
         <h1>PMFSUITS 1.0</h1>
-        <p style="margin: 6px 0 0 0; font-size: 1.02rem; color: #FEF3C7; font-weight: 500;">
-            Portail confidentiel de consultation des rôles et des procès assignés
+        <p style="margin: 6px 0 0 0; font-size: 1rem; color: #334155; font-weight: 500;">
+            Renseigne ton nom et ton prénom dans n'importe quel ordre pour découvrir ton rôle et ton ordre de passage
         </p>
     </div>
     """,
@@ -881,65 +980,73 @@ st.markdown(
 )
 
 with st.form("lookup_form", clear_on_submit=False):
-    st.markdown("### 🔎 Consulter ma convocation")
-    st.write(
-        "Entre ton **Prénom et ton Nom** ou ton **Nom et ton Prénom** dans n'importe "
-        "quel ordre pour découvrir ton procès et ton rôle."
-    )
+    st.markdown("### 🔎 Rechercher mon rôle")
     user_input = st.text_input(
         "Nom et Prénom :",
-        placeholder="Ex : Mayara Hamaoui • Hamaoui Mayara • Ben Haj Yahia Khadija",
+        placeholder="Ex : Ines Ammar ou Ammar Ines (majuscules ou minuscules)",
         label_visibility="collapsed",
     )
-    submitted = st.form_submit_button("Découvrir mon rôle", use_container_width=True)
+    submitted = st.form_submit_button("Afficher mon rôle", use_container_width=True)
 
 if submitted:
     if not user_input.strip():
-        st.warning("Veuillez saisir votre nom et votre prénom avant de valider.")
+        st.warning("Merci d'entrer ton nom et ton prénom.")
     else:
         results = find_assignments(user_input)
         if not results:
             st.error(
                 "Aucun rôle trouvé pour cette saisie. Vérifie l'orthographe de ton "
-                "prénom et de ton nom (dans n'importe quel ordre) ou rapproche-toi du "
-                "bureau du Barreau PMF."
+                "prénom et de ton nom (quel que soit l'ordre ou la casse) ou contacte "
+                "le bureau du Barreau PMF."
             )
         else:
             if len(results) > 1:
                 st.info(
-                    f"✨ Félicitations **{results[0]['eleve']}**, tu es mobilisé(e) sur "
-                    f"**{len(results)} procès** !"
+                    f"✨ **{results[0]['eleve']}** apparaît sur **{len(results)} entrées** "
+                    "de la répartition officielle :"
                 )
 
             for item in results:
                 style = PROCES_STYLES.get(
                     item["proces"],
                     {
-                        "accent": "#1D4ED8",
-                        "card_bg": "linear-gradient(135deg, #DBEAFE 0%, #FFFFFF 100%)",
-                        "border": "#60A5FA",
-                        "badge_bg": "#1D4ED8",
-                        "badge_text": "#FFFFFF",
+                        "accent": "#1E40AF",
+                        "card_bg": "linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%)",
+                        "border": "#BFDBFE",
+                        "badge_bg": "#DBEAFE",
+                        "badge_text": "#1E40AF",
                         "icon": "⚖️",
                     },
                 )
+                if item.get("ordre_passage"):
+                    order_html = (
+                        f'<div class="order-box">🎙️ Ordre de passage : {item["ordre_passage"]}</div>'
+                    )
+                else:
+                    order_html = (
+                        '<div class="order-box" style="background:#F1F5F9; border-color:#CBD5E1; color:#334155;">'
+                        '🏛️ Ordre de passage : non applicable (rôle institutionnel présent sur l\'audience)'
+                        '</div>'
+                    )
+
                 st.markdown(
                     f"""
-                    <div class="role-card" style="background: {style['card_bg']}; border: 2px solid {style['border']}; border-top: 7px solid {style['accent']};">
+                    <div class="role-card" style="background: {style['card_bg']}; border: 2px solid {style['border']}; border-top: 6px solid {style['accent']};">
                         <span class="cat-pill" style="background-color: {style['badge_bg']}; color: {style['badge_text']};">
                             {style['icon']} {item['categorie']}
                         </span>
-                        <div style="font-size: 0.94rem; font-weight: 600; color: #334155; margin-bottom: 4px;">
+                        <div style="font-size: 0.94rem; font-weight: 600; color: #475569; margin-bottom: 4px;">
                             Participant(e) : <strong style="color: #0F172A;">{item['eleve']}</strong>
                         </div>
-                        <h2 style="color: {style['accent']} !important; margin: 6px 0 8px 0; font-size: 1.85rem;">
+                        <h2 style="color: {style['accent']} !important; margin: 6px 0 8px 0; font-size: 1.8rem;">
                             {item['role']}
                         </h2>
-                        <div style="font-size: 1.04rem; font-weight: 700; color: #0F172A; margin-bottom: 10px;">
+                        <div style="font-size: 1.02rem; font-weight: 700; color: #0F172A; margin-bottom: 6px;">
                             📁 {item['proces']}
                         </div>
-                        <div class="info-strip" style="border-left: 5px solid {style['accent']};">
-                            <strong>Mission & Positionnement :</strong><br/>
+                        {order_html}
+                        <div class="info-box" style="border-left: 4px solid {style['accent']};">
+                            <strong>Rôle & précision :</strong><br/>
                             {item['description']}
                         </div>
                     </div>
@@ -949,8 +1056,8 @@ if submitted:
 
 st.markdown(
     """
-    <div class="footer-barreau">
-        <strong>Le Barreau PMF</strong> — Lycée Pierre Mendès France • Consultation individuelle & confidentielle
+    <div class="footer-clear">
+        <strong>Le Barreau PMF</strong> — Lycée Pierre Mendès France • Consultation individuelle
     </div>
     """,
     unsafe_allow_html=True,
